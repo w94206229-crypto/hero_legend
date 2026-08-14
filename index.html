@@ -25,22 +25,44 @@ button.ghost{background:transparent;box-shadow:none}
 .hudBlock{pointer-events:auto;background:linear-gradient(145deg,rgba(36,57,49,.92),rgba(12,27,23,.92));border:1px solid rgba(190,157,96,.5);box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 0 18px rgba(181,151,90,.08);backdrop-filter:blur(5px);border-radius:4px 14px 4px 14px;padding:9px 11px;min-width:205px}
 #heroLine{font-weight:700;color:var(--paper-50);display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--font-serif);letter-spacing:.14em}
 #heroLine small{font-weight:400;color:var(--gold);border:1px solid rgba(215,189,112,.48);border-radius:2px;padding:2px 6px;font-size:10px;letter-spacing:.1em}
-.bar{height:8px;background:#1a2620;border:1px solid var(--bronze-500);border-radius:6px;overflow:hidden;margin-top:4px}.bar>i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#8e3e3a,#c86b59)}.bar.mp>i{background:linear-gradient(90deg,#2f6a5c,#6fbca9)}.bar.sta>i{background:linear-gradient(90deg,#6b5a2e,#c9ab64)}
+.bar{height:8px;background:#1a2620;border:1px solid var(--bronze-500);border-radius:6px;overflow:hidden;margin-top:4px}.bar>i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#8e3e3a,#c86b59)}.bar.mp>i{background:linear-gradient(90deg,#2f6a5c,#6fbca9)}.bar.sta>i{background:linear-gradient(90deg,#6b5a2e,#c9ab64)}.bar.injury>i{background:linear-gradient(90deg,#7a2a24,#c0523e)}.bar.fatigue>i{background:linear-gradient(90deg,#4a5a6a,#9fb2c4)}.bar.drunk>i{background:linear-gradient(90deg,#6d2440,#c06a8a)}
 .statline{display:grid;grid-template-columns:42px 1fr 56px;align-items:center;gap:5px;font-size:11px;color:var(--paper-200)}.statline em{font-style:normal;text-align:right;color:var(--paper-50)}
-#miniInfo{pointer-events:auto;background:linear-gradient(145deg,rgba(36,57,49,.92),rgba(12,27,23,.92));border:1px solid rgba(190,157,96,.5);border-radius:14px 4px 14px 4px;padding:8px 11px;text-align:right;box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 0 18px rgba(181,151,90,.08);font-size:12px;line-height:1.55}.sceneName{font-weight:700;color:var(--paper-50);font-size:15px;font-family:var(--font-serif);letter-spacing:.18em}
-#questHint{position:absolute;z-index:5;top:104px;right:10px;max-width:min(330px,45vw);background:rgba(16,33,29,.85);border-left:3px solid var(--jade-500);padding:8px 10px;font-size:12px;line-height:1.5;color:var(--paper-100);pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+#miniBox{pointer-events:auto;width:min(236px,26vw);background:linear-gradient(145deg,rgba(36,57,49,.94),rgba(12,27,23,.94));border:1px solid rgba(190,157,96,.55);border-radius:14px 4px 14px 4px;padding:6px 8px;box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 0 18px rgba(181,151,90,.08);overflow:hidden;cursor:pointer;transition:filter .15s}
+#miniBox:hover{filter:brightness(1.12)}
+#miniCanvas{display:block;width:100%;height:122px;border:1px solid rgba(190,157,96,.3);border-radius:3px}
+#miniInfo{padding:5px 2px 1px;text-align:left;font-size:11px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniInfo .mmRow{display:flex;justify-content:space-between;gap:6px}
+#miniInfo .mmRow span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sceneName{font-weight:700;color:var(--paper-50);font-size:14px;font-family:var(--font-serif);letter-spacing:.14em}
+#miniInfo .mmHint{margin-top:3px;text-align:center;color:rgba(215,189,112,.62);font-size:10px;font-family:var(--font-serif);letter-spacing:.1em}
+#questHint{position:absolute;z-index:5;top:214px;right:10px;max-width:min(330px,45vw);background:rgba(16,33,29,.88);border-left:3px solid var(--jade-500);padding:8px 10px;font-size:12px;line-height:1.5;color:var(--paper-100);pointer-events:auto;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3);transition:background .15s,border-color .15s,transform .15s}
+#questHint:hover{background:rgba(37,81,65,.94);border-color:var(--gold);transform:translateX(-2px)}
 #message{position:absolute;z-index:8;left:50%;top:22%;transform:translate(-50%,-50%);padding:10px 16px;border:1px solid rgba(190,157,96,.6);background:linear-gradient(178deg,#f2ead4,#e9dec1);color:var(--paper-ink);border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:70vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;font-family:var(--font-serif);letter-spacing:.08em}
 #message.show{opacity:1;transform:translate(-50%,-58%)}
 #interactTip{position:absolute;z-index:5;left:50%;bottom:88px;transform:translateX(-50%);padding:5px 10px;border-radius:3px;background:linear-gradient(178deg,#f2ead4,#e7dcc0);color:var(--paper-ink);font-size:12px;font-family:var(--font-serif);box-shadow:0 4px 12px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:.15s}#interactTip.show{opacity:1}
 #mobileControls{display:none;position:absolute;z-index:7;inset:0;pointer-events:none}.joyBase{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:rgba(10,24,20,.4);border:1px solid rgba(190,157,96,.4);pointer-events:auto}.joyKnob{position:absolute;left:34px;top:34px;width:50px;height:50px;border-radius:50%;background:rgba(71,126,103,.75);border:1px solid rgba(199,227,204,.5);box-shadow:0 2px 10px rgba(0,0,0,.4)}.actionPad{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:162px;height:132px;pointer-events:none}.roundBtn{pointer-events:auto;position:absolute;width:58px;height:58px;border-radius:50%;padding:0;background:linear-gradient(155deg,rgba(128,172,141,.3),transparent 40%),rgba(37,81,65,.9);border:1px solid var(--jade-300);font-weight:700;box-shadow:0 4px 13px rgba(0,0,0,.45);font-family:var(--font-serif)}#actBtn{right:4px;bottom:4px}#menuBtn{right:72px;bottom:50px;width:50px;height:50px;font-size:12px}#dashBtn{right:2px;bottom:72px;width:48px;height:48px;font-size:12px}
 .modal{position:absolute;z-index:20;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,10,8,.62);padding:16px;backdrop-filter:blur(3px)}.modal.show{display:flex}.panel{width:min(900px,96vw);max-height:min(760px,92vh);overflow:hidden;display:flex;flex-direction:column;position:relative;color:var(--paper-ink);background:linear-gradient(90deg,rgba(89,59,30,.06),transparent 12%,transparent 88%,rgba(89,59,30,.06)),linear-gradient(178deg,var(--paper-50),var(--paper-100));border:1px solid rgba(111,86,51,.64);border-radius:6px;box-shadow:var(--shadow-deep),inset 0 0 42px rgba(117,81,42,.1)}.panel.small{width:min(560px,96vw)}
+#gameMenu .panel{width:min(920px,96vw);height:min(664px,92vh);max-height:min(664px,92vh)}
+#gameMenu .panelBody{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a58a56 rgba(255,252,238,.2)}
+#gameMenu .panelBody::-webkit-scrollbar{width:10px}
+#gameMenu .panelBody::-webkit-scrollbar-track{background:rgba(104,76,40,.1);border-radius:5px}
+#gameMenu .panelBody::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c4af82,#8a7449);border-radius:5px;border:2px solid rgba(250,244,224,.7)}
 .panel::before{content:"";position:absolute;inset:5px;border:1px solid rgba(99,76,45,.22);border-radius:3px;pointer-events:none}
 .panel::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(7deg,transparent 0 8px,rgba(70,49,28,.02) 9px,transparent 10px 17px);mix-blend-mode:multiply;pointer-events:none}
 .panelHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(96,72,43,.3);background:rgba(104,76,40,.07);position:relative;z-index:2}.panelHead h2{font-size:19px;margin:0;color:#4a3a28;font-family:var(--font-serif);letter-spacing:.22em}.panelBody{padding:14px 16px;overflow:auto;overscroll-behavior:contain;position:relative;z-index:2}.closeBtn{padding:4px 10px;font-size:12px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid rgba(96,72,43,.24);background:rgba(104,76,40,.05);position:relative;z-index:2}.tabs button{padding:6px 12px;font-size:12px}.tabs button.on{background:var(--cinnabar-dark);border-color:#d88775;color:#fff9df}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.card{border:1px solid rgba(91,68,39,.24);background:rgba(255,252,238,.4);padding:11px;border-radius:5px}.card h3{margin:0 0 8px;font-size:14px;color:#4a3a28;font-family:var(--font-serif);letter-spacing:.1em}.card p{margin:5px 0;font-size:12px;line-height:1.7;color:#4c4436}.kv{display:grid;grid-template-columns:90px 1fr;gap:5px 10px;font-size:12px;line-height:1.6}.kv b{color:#7a5c2e}.muted{color:#8a7d66}.gold{color:#a0741f}.ok{color:#4a7d57}.bad{color:#a0453b}.tag{display:inline-block;padding:2px 8px;border:1px solid rgba(91,68,39,.35);border-radius:999px;font-size:10px;margin-right:4px;color:#5c4e38;font-family:var(--font-serif)}.divider{height:1px;background:rgba(96,72,43,.18);margin:9px 0}
 .list{display:flex;flex-direction:column;gap:7px}.row{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px;border:1px solid rgba(91,68,39,.22);border-radius:5px;background:rgba(255,252,238,.34)}.row .main{min-width:0}.row strong{font-size:13px;color:#42321f}.row small{display:block;color:#7d7059;font-size:11px;margin-top:3px}.row .actions{display:flex;gap:5px;flex-shrink:0}.row button{padding:5px 9px;font-size:11px}.row.disabled{opacity:.45}
-.itemGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}.itemCell{border:1px solid rgba(91,68,39,.24);background:rgba(255,252,238,.42);border-radius:5px;padding:9px;display:flex;flex-direction:column;gap:4px;min-height:126px}.itemName{font-family:var(--font-serif);font-weight:700;color:#42321f;font-size:13px;letter-spacing:.06em}.itemCount{color:#a0741f;font-size:11px;font-family:var(--font-serif)}.itemType{display:inline-block;align-self:flex-start;padding:1px 7px;border:1px solid rgba(91,68,39,.35);border-radius:999px;font-size:10px;color:#5c4e38;font-family:var(--font-serif)}.itemDesc{font-size:10px;color:#7d7059;line-height:1.5;flex:1}.itemActs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.itemActs button{padding:4px 7px;font-size:10px;letter-spacing:.06em}
+.itemGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.itemCell{border:1px solid rgba(91,68,39,.24);background:rgba(255,252,238,.42);border-radius:5px;padding:9px;display:flex;flex-direction:column;gap:4px;min-height:126px}.itemCell.empty{border:1px dashed rgba(91,68,39,.18);background:rgba(255,252,238,.13);display:flex;align-items:center;justify-content:center;color:rgba(125,112,89,.42);font-family:var(--font-serif);letter-spacing:.2em}.itemCell.equipable{cursor:pointer;transition:border-color .15s,background .15s}.itemCell.equipable:hover{border-color:var(--jade-500);background:rgba(71,126,103,.1)}
+.equipBar{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.equipSlot{border:1px solid rgba(91,68,39,.3);background:rgba(255,252,238,.5);border-radius:5px;padding:9px;cursor:pointer;transition:border-color .15s,background .15s;min-height:64px}
+.equipSlot:hover{border-color:var(--jade-500);background:rgba(71,126,103,.12)}
+.equipSlot.empty{cursor:default;border-style:dashed;background:rgba(255,252,238,.25)}
+.equipSlot .equipSlotLabel{font-size:11px;color:#7d7059;font-family:var(--font-serif);letter-spacing:.18em;margin-bottom:4px}
+.equipSlot .equipStat{font-size:10px;color:#4a7d57;margin-top:3px}
+.compareCard{padding:11px;border:1px solid rgba(91,68,39,.28);background:rgba(255,252,238,.45);border-radius:5px}
+.compareCard.cur{border-style:dashed;background:rgba(255,252,238,.28)}
+.compareCard h3{margin:0 0 6px;font-size:13px;color:#7d7059;font-family:var(--font-serif);letter-spacing:.12em}.itemName{font-family:var(--font-serif);font-weight:700;color:#42321f;font-size:13px;letter-spacing:.06em}.itemCount{color:#a0741f;font-size:11px;font-family:var(--font-serif)}.itemType{display:inline-block;align-self:flex-start;padding:1px 7px;border:1px solid rgba(91,68,39,.35);border-radius:999px;font-size:10px;color:#5c4e38;font-family:var(--font-serif)}.itemDesc{font-size:10px;color:#7d7059;line-height:1.5;flex:1}.itemActs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.itemActs button{padding:4px 7px;font-size:10px;letter-spacing:.06em}
 #dialogPanel{width:min(760px,94vw);position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(90deg,rgba(89,59,30,.05),transparent 10%,transparent 90%,rgba(89,59,30,.05)),linear-gradient(178deg,#f4ecd8,#e7dcc0);color:var(--paper-ink);border:1px solid rgba(111,86,51,.64);border-radius:6px;box-shadow:0 12px 38px rgba(0,0,0,.55),inset 0 0 42px rgba(117,81,42,.1);padding:14px 16px;display:none;z-index:15;font-family:var(--font-serif)}#dialogPanel.show{display:block}.speaker{font-weight:700;color:#8a2f28;margin-bottom:8px;letter-spacing:.14em}.dialogText{min-height:48px;font-size:14px;line-height:1.9;color:#3a3226}.dialogChoices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dialogChoices button{font-size:12px;padding:6px 12px}
 #combatModal{z-index:24;background:rgba(3,10,8,.78)}#combatBox{width:min(920px,96vw);height:min(640px,92vh);position:relative;overflow:hidden;background:#10211d;border:1px solid rgba(190,157,96,.55);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.62),inset 0 0 60px rgba(10,30,25,.6)}#combatCanvas{width:100%;height:100%;display:block}.combatHUD{position:absolute;inset:0;pointer-events:none}.fighterCard{position:absolute;top:16px;width:min(300px,38%);background:linear-gradient(145deg,rgba(36,57,49,.92),rgba(12,27,23,.9));border:1px solid rgba(190,157,96,.55);padding:9px 11px;border-radius:4px 14px 4px 14px}.fighterCard.player{left:16px}.fighterCard.enemy{right:16px;text-align:right;border-radius:14px 4px 14px 4px}.fighterCard strong{color:var(--paper-50);font-family:var(--font-serif);letter-spacing:.14em}.combatLog{position:absolute;left:16px;bottom:84px;width:min(520px,70%);max-height:110px;overflow:hidden;background:rgba(7,17,14,.66);padding:8px;border-left:3px solid var(--jade-500);font-size:11px;line-height:1.55;color:var(--paper-100)}.combatActions{pointer-events:auto;position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.combatActions button{min-width:78px}.skillTray{pointer-events:auto;position:absolute;right:12px;bottom:70px;width:min(330px,46%);max-height:180px;overflow:auto;background:rgba(12,24,20,.94);border:1px solid rgba(190,157,96,.5);border-radius:7px;padding:7px;display:none}.skillTray.show{display:block}.skillTray button{width:100%;text-align:left;margin:3px 0;font-size:11px;padding:6px}.skillTray button span{float:right;color:#b9c996}
 #titleScreen{z-index:10;background:linear-gradient(180deg,#0d1d18,#07110f);overflow:hidden}
@@ -65,28 +87,30 @@ button.ghost{background:transparent;box-shadow:none}
 .menuStack{width:min(340px,84vw);margin:0 auto;display:flex;flex-direction:column;gap:10px}.menuStack button{padding:12px;font-size:15px;letter-spacing:.3em}
 .footnote{font-size:11px;color:#756952;margin-top:20px;line-height:1.8}
 .formRow{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center;margin:8px 0}.formRow label{color:#55402b;font-family:var(--font-serif);font-weight:700}.formRow input{background:rgba(255,252,236,.6);color:var(--paper-ink);border:0;border-bottom:1px solid rgba(84,61,36,.6);border-radius:2px;padding:9px;font-family:var(--font-serif);box-shadow:inset 0 2px 9px rgba(81,57,31,.08)}.archetypes{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.archetype{padding:11px;border:1px solid rgba(91,68,39,.24);border-radius:6px;cursor:pointer;background:rgba(255,252,238,.34)}.archetype.on{border-color:var(--jade-500);background:rgba(71,126,103,.14)}.archetype b{color:#4a3a28;font-family:var(--font-serif);letter-spacing:.14em}.archetype small{display:block;color:#7d7059;margin-top:5px;line-height:1.6}
-#mapView{position:relative;height:420px;background:#e4d8b9;border:1px solid rgba(91,68,39,.35);border-radius:6px;overflow:hidden;box-shadow:inset 0 2px 12px rgba(81,57,31,.15)}#mapCanvas{width:100%;height:100%;display:block}.legend{font-size:11px;color:#7d7059;margin-top:8px}
+#mapView{position:relative;height:420px;background:#e4d8b9;border:1px solid rgba(91,68,39,.35);border-radius:6px;overflow:hidden;box-shadow:inset 0 2px 12px rgba(81,57,31,.15)}#mapCanvas{width:100%;height:100%;display:block;cursor:default}.legend{font-size:11px;color:#7d7059;margin-top:8px}#mapInfo{margin-top:10px}#mapInfo .card{margin-bottom:0}
 #quizBox .question{font-size:17px;line-height:1.9;color:#4a3a28;margin-bottom:12px;font-family:var(--font-serif)}#quizBox .answers{display:grid;gap:8px}#quizBox .answers button{text-align:left}
-.toastStack{position:absolute;z-index:40;right:10px;top:145px;display:flex;flex-direction:column;gap:7px;pointer-events:none}.toast{padding:8px 11px;border:1px solid rgba(111,86,51,.55);background:linear-gradient(178deg,#f2ead4,#e7dcc0);color:var(--paper-ink);border-radius:4px;box-shadow:0 5px 16px rgba(0,0,0,.35);font-size:11px;max-width:280px;animation:toastIn .22s ease-out;font-family:var(--font-serif)}.toast.good{border-color:#4a7d57;border-left:3px solid #4a7d57}.toast.warn{border-color:#a0741f;border-left:3px solid #a0741f}.toast.bad{border-color:#a0453b;border-left:3px solid #a0453b}@keyframes toastIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}
-@media(max-width:760px),(pointer:coarse){#mobileControls{display:block}.hudBlock{min-width:170px;padding:5px 7px}.statline{grid-template-columns:34px 1fr 45px;font-size:10px}#miniInfo{font-size:10px;padding:5px 7px}.sceneName{font-size:13px}#questHint{top:90px;right:7px;max-width:55vw;font-size:10px}.grid2,.grid3{grid-template-columns:1fr}.panelBody{padding:10px}.row{padding:7px}.combatActions button{min-width:62px;padding:7px 8px;font-size:11px}.fighterCard{font-size:10px}.skillTray{width:60%}}
-@media(max-width:430px){#topbar{gap:4px}.hudBlock{min-width:150px}.hudBlock .statline:nth-of-type(3){display:none}#miniInfo{max-width:130px}#questHint{display:none}.gameTitle{font-size:39px}.title-subtitle{letter-spacing:.12em}.titleArt{padding:30px 22px 24px}.title-seal{top:18px;right:18px;width:42px;height:42px;font-size:21px}.archetypes{grid-template-columns:1fr}.dialogText{font-size:13px}.panel{max-height:94vh}.tabs{gap:3px}.tabs button{padding:5px 7px}.roundBtn{opacity:.88}}
+.toastStack{position:absolute;z-index:40;right:10px;top:320px;display:flex;flex-direction:column;gap:7px;pointer-events:none}.toast{padding:8px 11px;border:1px solid rgba(111,86,51,.55);background:linear-gradient(178deg,#f2ead4,#e7dcc0);color:var(--paper-ink);border-radius:4px;box-shadow:0 5px 16px rgba(0,0,0,.35);font-size:11px;max-width:280px;animation:toastIn .22s ease-out;font-family:var(--font-serif)}.toast.good{border-color:#4a7d57;border-left:3px solid #4a7d57}.toast.warn{border-color:#a0741f;border-left:3px solid #a0741f}.toast.bad{border-color:#a0453b;border-left:3px solid #a0453b}@keyframes toastIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}
+@media(max-width:760px),(pointer:coarse){#mobileControls{display:block}.hudBlock{min-width:170px;padding:5px 7px}.statline{grid-template-columns:34px 1fr 45px;font-size:10px}#miniBox{width:min(186px,30vw);padding:4px 6px}#miniCanvas{height:84px}#miniInfo{font-size:10px}#miniInfo .mmHint{font-size:9px}.sceneName{font-size:12px}#questHint{top:162px;right:7px;max-width:min(220px,55vw);font-size:10px}.toastStack{top:262px;right:7px}.toast{font-size:10px;max-width:210px}.itemGrid{grid-template-columns:repeat(3,1fr);gap:7px}.itemCell{min-height:116px;padding:7px}.grid2,.grid3{grid-template-columns:1fr}.panelBody{padding:10px}.row{padding:7px}.combatActions button{min-width:62px;padding:7px 8px;font-size:11px}.fighterCard{font-size:10px}.skillTray{width:60%}}
+@media(max-width:430px){#topbar{gap:4px}.hudBlock{min-width:150px}.hudBlock .statline:nth-of-type(3){display:none}#miniBox{width:min(150px,34vw)}#miniInfo .mmHint{display:none}#questHint{display:none}.gameTitle{font-size:39px}.title-subtitle{letter-spacing:.12em}.titleArt{padding:30px 22px 24px}.title-seal{top:18px;right:18px;width:42px;height:42px;font-size:21px}.archetypes{grid-template-columns:1fr}.dialogText{font-size:13px}.panel{max-height:94vh}.tabs{gap:3px}.tabs button{padding:5px 7px}.roundBtn{opacity:.88}}
 </style>
 </head>
 <body>
 <div id="app">
 <canvas id="game"></canvas><div id="ink-wash"></div><div id="vignette"></div>
-<div id="topbar"><div class="hudBlock"><div id="heroLine"><span id="heroName">无名</span><small id="heroTitle">江湖新人</small></div><div class="statline"><span>气血</span><div class="bar"><i id="hpBar"></i></div><em id="hpText">0/0</em></div><div class="statline"><span>内力</span><div class="bar mp"><i id="mpBar"></i></div><em id="mpText">0/0</em></div><div class="statline"><span>体力</span><div class="bar sta"><i id="staBar"></i></div><em id="staText">0/0</em></div></div><div id="miniInfo"><div class="sceneName" id="sceneName">青石村</div><div id="timeText">辰时 · 晴</div><div><span class="gold" id="moneyText">0 文</span> · <span id="fameText">名声 0</span></div></div></div>
+<div id="topbar"><div class="hudBlock"><div id="heroLine"><span id="heroName">无名</span><small id="heroTitle">江湖新人</small></div><div class="statline"><span>气血</span><div class="bar"><i id="hpBar"></i></div><em id="hpText">0/0</em></div><div class="statline"><span>内力</span><div class="bar mp"><i id="mpBar"></i></div><em id="mpText">0/0</em></div><div class="statline"><span>体力</span><div class="bar sta"><i id="staBar"></i></div><em id="staText">0/0</em></div><div class="statline" id="injuryLine" style="display:none"><span>内伤</span><div class="bar injury"><i id="injuryBar"></i></div><em id="injuryText">0</em></div><div class="statline" id="fatigueLine" style="display:none"><span>疲惫</span><div class="bar fatigue"><i id="fatigueBar"></i></div><em id="fatigueText">0</em></div><div class="statline" id="drunkLine" style="display:none"><span>醉酒</span><div class="bar drunk"><i id="drunkBar"></i></div><em id="drunkText">0</em></div></div><div id="miniBox"><canvas id="miniCanvas" width="230" height="122"></canvas><div id="miniInfo"><div class="mmRow"><span class="sceneName" id="sceneName">青石村</span><span id="fameText">名声 0</span></div><div class="mmRow"><span id="timeText">辰时 · 晴</span><span class="gold" id="moneyText">0 文</span></div><div class="mmHint">▸ 点击查看江湖舆图</div></div></div></div>
 <div id="questHint"></div><div id="message"></div><div id="interactTip">E / 交互</div><div id="toastStack" class="toastStack"></div>
 <div id="mobileControls"><div class="joyBase" id="joy"><div class="joyKnob" id="joyKnob"></div></div><div class="actionPad"><button class="roundBtn" id="actBtn">交互</button><button class="roundBtn" id="menuBtn">菜单</button><button class="roundBtn" id="dashBtn">疾行</button></div></div>
-<div id="titleScreen" class="modal show"><div class="title-mountain"><div class="mountain-layer mountain-far"></div><div class="mountain-layer mountain-mid"></div><div class="mountain-layer mountain-near"></div><div class="title-crane crane-one"></div><div class="title-crane crane-two"></div></div><div class="titleArt"><div class="title-seal">侠</div><p class="seal-caption">江 湖 风 云 录</p><h1 class="gameTitle">江湖英雄坛</h1><p class="title-subtitle">水墨仙侠 · 回合交锋 · 门派养成 · 英雄排名</p><div class="title-sep"></div><div class="menuStack"><button class="primary" id="newBtn">新游戏</button><button id="continueBtn">继续游戏</button><button id="loadBtn">读取存档</button><button id="helpBtn">操作说明</button></div><div class="footnote">单机 H5 · 水墨 Canvas 绘制 · 内置《太微问道录》同源仙侠 BGM<br>键盘：WASD/方向键移动，E/空格交互，M/ESC菜单，Shift疾行<br>独立存档：每局唯一ID，无限另存新档位，互不覆盖</div></div></div>
+<div id="titleScreen" class="modal show"><div class="title-mountain"><div class="mountain-layer mountain-far"></div><div class="mountain-layer mountain-mid"></div><div class="mountain-layer mountain-near"></div><div class="title-crane crane-one"></div><div class="title-crane crane-two"></div></div><div class="titleArt"><div class="title-seal">侠</div><p class="seal-caption">江 湖 风 云 录</p><h1 class="gameTitle">江湖英雄坛</h1><p class="title-subtitle">水墨仙侠 · 回合交锋 · 门派养成 · 英雄排名</p><div class="title-sep"></div><div class="menuStack"><button class="primary" id="newBtn">新游戏</button><button id="continueBtn">继续游戏</button><button id="loadBtn">读取存档</button><button id="helpBtn">操作说明</button></div></div></div>
 <div id="createModal" class="modal"><div class="panel small"><div class="panelHead"><h2>初入江湖</h2><button class="closeBtn" data-close="createModal">返回</button></div><div class="panelBody"><div class="formRow"><label>姓名</label><input id="nameInput" maxlength="8" value="沈行舟"></div><div class="divider"></div><div class="archetypes" id="archetypes"></div><div class="divider"></div><button class="primary" id="startBtn" style="width:100%">踏入江湖</button></div></div></div>
 <div id="gameMenu" class="modal"><div class="panel"><div class="panelHead"><h2>江湖录</h2><button class="closeBtn" data-close="gameMenu">返回江湖</button></div><div class="tabs" id="menuTabs"></div><div class="panelBody" id="menuBody"></div></div></div>
 <div id="shopModal" class="modal"><div class="panel small"><div class="panelHead"><h2 id="shopTitle">商店</h2><button class="closeBtn" data-close="shopModal">离开</button></div><div class="panelBody" id="shopBody"></div></div></div>
+<div id="equipModal" class="modal"><div class="panel small"><div class="panelHead"><h2 id="equipTitle">装备比对</h2><button class="closeBtn" data-close="equipModal">取消</button></div><div class="panelBody" id="equipBody"></div></div></div>
 <div id="dialogPanel"><div class="speaker" id="speaker"></div><div class="dialogText" id="dialogText"></div><div class="dialogChoices" id="dialogChoices"></div></div>
 <div id="combatModal" class="modal"><div id="combatBox"><canvas id="combatCanvas"></canvas><div class="combatHUD"><div class="fighterCard player"><strong id="combatPlayerName"></strong><div class="bar"><i id="combatPlayerHp"></i></div><small id="combatPlayerText"></small></div><div class="fighterCard enemy"><strong id="combatEnemyName"></strong><div class="bar"><i id="combatEnemyHp"></i></div><small id="combatEnemyText"></small></div><div class="combatLog" id="combatLog"></div><div class="skillTray" id="skillTray"></div><div class="combatActions" id="combatActions"></div></div></div></div>
-<div id="mapModal" class="modal"><div class="panel"><div class="panelHead"><h2>江湖舆图</h2><button class="closeBtn" data-close="mapModal">关闭</button></div><div class="panelBody"><div id="mapView"><canvas id="mapCanvas"></canvas></div><div class="legend">● 已到访　○ 未到访　朱红：当前位置。地图为方位示意，不限制连续移动。</div></div></div></div>
+<div id="mapModal" class="modal"><div class="panel"><div class="panelHead"><h2>江湖舆图</h2><button class="closeBtn" data-close="mapModal">关闭</button></div><div class="panelBody"><div id="mapView"><canvas id="mapCanvas"></canvas></div><div id="mapInfo"></div><div class="legend">● 已到访　○ 未到访　朱红：当前位置　金圈◆：任务/标记目标　金虚线：推荐路线。点击场景可查看详情并「标记此地」——标记后主角脚下箭头自动指引。</div></div></div></div>
 <div id="quizModal" class="modal"><div class="panel small" id="quizBox"><div class="panelHead"><h2>文试</h2><button class="closeBtn" data-close="quizModal">离开</button></div><div class="panelBody"><div class="question" id="quizQuestion"></div><div class="answers" id="quizAnswers"></div></div></div></div>
 <div id="helpModal" class="modal"><div class="panel small"><div class="panelHead"><h2>操作说明</h2><button class="closeBtn" data-close="helpModal">关闭</button></div><div class="panelBody" id="helpBody"></div></div></div>
+<div id="meditateModal" class="modal"><div class="panel small"><div class="panelHead"><h2>打坐运功</h2><button class="closeBtn" data-close="meditateModal">收功</button></div><div class="panelBody" id="meditateBody"></div></div></div>
 <div id="saveModal" class="modal"><div class="panel small"><div class="panelHead"><h2 id="saveTitle">存档</h2><button class="closeBtn" data-close="saveModal">关闭</button></div><div class="panelBody" id="saveBody"></div></div></div>
 </div>
 <script id="content-pack" type="application/json">
@@ -411,7 +435,7 @@ try{window.addEventListener('pointerdown',()=>SND.unlock(),{passive:true})}catch
 try{window.addEventListener('keydown',()=>SND.unlock(),{passive:true})}catch(e){}
 try{document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.pause();else SND.resume()})}catch(e){}
 const SND_oldDefault=defaultState;
-defaultState=function(){const s=SND_oldDefault();s.settings.musicVolume=.55;s.settings.masterVolume=.7;s.saveId='';return s};
+defaultState=function(){const s=SND_oldDefault();s.settings.musicVolume=.55;s.settings.masterVolume=.7;s.saveId='';s.tracking=null;return s};
 const SND_oldRenderSystem=renderSystem;
 renderSystem=function(body){SND_oldRenderSystem(body);
  const card=document.createElement('div');card.className='card';card.style.marginTop='10px';
@@ -422,14 +446,19 @@ renderSystem=function(body){SND_oldRenderSystem(body);
  acts.appendChild(btn('音量 -10%',()=>{GAME.settings.musicVolume=Math.max(0,Math.round((GAME.settings.musicVolume||0)*100-10)/100);saveSlot(0,true);renderMenuTab('system')}));
  acts.appendChild(btn('音量 +10%',()=>{GAME.settings.musicVolume=Math.min(1,Math.round((GAME.settings.musicVolume||0)*100+10)/100);saveSlot(0,true);renderMenuTab('system')}));
  card.appendChild(acts);body.appendChild(card);
- const card2=document.createElement('div');card2.className='card';card2.style.marginTop='10px';
- card2.innerHTML='<h3>脱困挪移</h3><p>若因地形或旧存档导致人物被卡住无法移动，可随机挪移到附近安全处，不必弃档。</p>';
- const acts2=document.createElement('div');acts2.style.cssText='display:flex;gap:7px;flex-wrap:wrap;margin-top:7px';
- acts2.appendChild(btn('立即脱困',()=>{closeModal('gameMenu');INK_unstuck()}));
- card2.appendChild(acts2);body.appendChild(card2)};
+  const card2=document.createElement('div');card2.className='card';card2.style.marginTop='10px';
+  card2.innerHTML='<h3>脱困挪移</h3><p>若因地形或旧存档导致人物被卡住无法移动，可随机挪移到附近安全处，不必弃档。</p>';
+  const acts2=document.createElement('div');acts2.style.cssText='display:flex;gap:7px;flex-wrap:wrap;margin-top:7px';
+  acts2.appendChild(btn('立即脱困',()=>{closeModal('gameMenu');INK_unstuck()}));
+  card2.appendChild(acts2);body.appendChild(card2);
+  const card3=document.createElement('div');card3.className='card';card3.style.marginTop='10px';
+  card3.innerHTML='<h3>打坐运功</h3><p>战败会落下内伤，气血上限随之受损。可在室内蒲团上交互、或由此进入打坐运功，随时间流逝缓缓疗愈内伤、回气还神；免费但耗时。也可找郎中付费根治内伤。</p>';
+  const acts3=document.createElement('div');acts3.style.cssText='display:flex;gap:7px;flex-wrap:wrap;margin-top:7px';
+  acts3.appendChild(btn('开始打坐',()=>{closeModal('gameMenu');INK_openMeditate()}));
+  card3.appendChild(acts3);body.appendChild(card3)};
 
-/* ===== 仙侠水墨版：主循环覆盖（接入 BGM 切换） ===== */
-function loop(t){let dt=Math.min(.035,(t-RUNTIME.last)/1000);RUNTIME.last=t;update(dt);render();if(COMBAT)drawCombat(t);SND.frame();requestAnimationFrame(loop)}
+/* ===== 仙侠水墨版：主循环覆盖（接入 BGM 切换与舆图重绘 + 状态玩法逐帧推进） ===== */
+function loop(t){let dt=Math.min(.035,(t-RUNTIME.last)/1000);RUNTIME.last=t;update(dt);INK_statusTick(dt);render();if(COMBAT)drawCombat(t);if(UI.modal==='mapModal')drawWorldMap();SND.frame();requestAnimationFrame(loop)}
 
 /* ===== 仙侠水墨版：建筑室内系统（可进入建筑、室内NPC） ===== */
 function INK_interiorId(outer,bIdx){return outer+'__b'+bIdx}
@@ -472,13 +501,13 @@ function INK_ensureInteriorDef(outer,bIdx){
 }
 function INK_npcForGroup(m,g,i,outer){
  const kind=g[0],x=g[1],y=g[2],wantedTitle=g[3];
- let variants=CONTENT.npcVariants.filter(n=>n.region===m.name&&n.kind===kind);
- if(wantedTitle)variants=CONTENT.npcVariants.filter(n=>n.title===wantedTitle);
- if(!variants.length)variants=CONTENT.npcVariants.filter(n=>n.kind===kind);
- const v=variants[i%Math.max(1,variants.length)]||CONTENT.npcVariants[(i*13)%CONTENT.npcVariants.length];
- const title=wantedTitle||v?.title||kind;
+ const v=INK_pickVariant(outer,kind,wantedTitle,i);
+ const title=wantedTitle||(v&&v.title)||kind;
  const enemyId=X_enemyForNpc(kind,title,outer,i);
- return {id:outer+'_'+kind+'_'+i+'_'+title,kind:kind,x:x,y:y,baseX:x,baseY:y,w:30,h:42,name:v?.name||title,title:title,region:m.name,visual:v?.visual||{hue:0,scale:1,robe:'#667'},dialogue:v?.dialogue||['这里是'+m.name+'。','江湖路远。'],function:v?.function||'',questId:v?.questId||X_QUEST_BY_GIVER[title],enemyId:enemyId,alive:!GAME.defeated[outer+'_'+kind+'_'+i+'_'+title],wander:kind==='rumor'||kind==='enemy'||kind==='gather',phase:seeded(i*23)*TAU};
+ let name,visual,dialogue,fn,questId;
+ if(v){name=v.name||title;visual=v.visual||{hue:0,scale:1,robe:'#667'};dialogue=INK_fixDialogue(v,m,outer);fn=v.function||'';questId=INK_questFor(outer,title,kind,v)}
+ else{name=title;visual={hue:0,scale:1,robe:'#667'};dialogue=['这里是'+m.name+'。','江湖路远。'];fn='';questId=INK_questFor(outer,title,kind,null)}
+ return {id:outer+'_'+kind+'_'+i+'_'+title,kind:kind,x:x,y:y,baseX:x,baseY:y,w:30,h:42,name:name,title:title,region:m.name,visual:visual,dialogue:dialogue,function:fn,questId:questId,enemyId:enemyId,alive:!GAME.defeated[outer+'_'+kind+'_'+i+'_'+title],wander:kind==='rumor'||kind==='enemy'||kind==='gather',phase:seeded(i*23)*TAU};
 }
 function INK_npcsForBuilding(outer,bIdx){
  const m=MAP_DEFS[outer],b=m.buildings[bIdx],out=[];
@@ -494,6 +523,68 @@ function INK_arrangeInterior(npcs,m){
   n.baseX=n.x;n.baseY=n.y;n.wander=false;
  });
 }
+
+/* ===== 仙侠水墨版：NPC 归属修正（变体 region 与地图名统一，杜绝跨图台词窜位） ===== */
+/* 变体桶名与地图名不一致的别名表：少室山/太和山/华岳/破庙总舵 → 地图名 */
+function INK_regionOfScene(scene){
+ const alias={shaolin:'少室山',wudang:'太和山',huashan:'华岳',beggar:'破庙总舵'};
+ if(alias[scene])return alias[scene];
+ const m=MAP_DEFS[scene];
+ return m?m.name:'';
+}
+/* 选角链：title+region → title → region+kind → kind → null（由调用方兜底）；下标沿用蓝本 i%len；
+   kind/region+kind 池只取桶变体（排除 X_NPCS 追加变体），防止任务/敌手变体借 kind 池漏到别图；
+   带专属名号却查无此号（水贼/小偷/四大护卫等）→ 返回 null，由调用方以名号作姓名合成 */
+function INK_pickVariant(scene,kind,wantedTitle,i){
+ const reg=INK_regionOfScene(scene);
+ const isBucket=n=>String(n.id||'').indexOf('x_')!==0;
+ let pool=[];
+ if(wantedTitle){
+  pool=CONTENT.npcVariants.filter(n=>n.title===wantedTitle&&n.region===reg);
+  if(!pool.length)pool=CONTENT.npcVariants.filter(n=>n.title===wantedTitle);
+  if(!pool.length)return null;
+  if(pool.length>1){const kt=pool.filter(n=>n.kind===kind);if(kt.length)pool=kt}
+ }
+ if(!pool.length)pool=CONTENT.npcVariants.filter(n=>isBucket(n)&&n.region===reg&&n.kind===kind);
+ if(!pool.length)pool=CONTENT.npcVariants.filter(n=>isBucket(n)&&n.kind===kind);
+ if(!pool.length)return null;
+ return pool[i%pool.length];
+}
+/* 台词归属修正：同图（含别名桶）仅换地名；跨图兜底变体整句替换首行并改写其余行地名 */
+function INK_fixDialogue(v,m,scene){
+ if(!v)return ['这里是'+m.name+'。','江湖路远。'];
+ const reg=v.region||'';
+ const lines=(v.dialogue&&v.dialogue.length)?v.dialogue:['江湖路远。'];
+ if(!reg||reg===m.name)return lines;
+ if(reg===INK_regionOfScene(scene))return lines.map(s=>String(s).split(reg).join(m.name));
+ return ['这里是'+m.name+'。'].concat(lines.slice(1).map(s=>String(s).split(reg).join(m.name)));
+}
+/* 任务绑定守卫：只有 NPC 位于该支线设计发布场景时才挂 questId，
+   防止「临安城船夫发水路剿匪」「松风林守碑人发石岛任务」类错位；
+   按名号推断任务只对 sidequest 组生效（押镖/摆渡等玩法NPC与任务发布人同号时不误挂） */
+function INK_questFor(scene,title,kind,v){
+ let qid=(v&&v.questId)||null;
+ if(!qid&&kind==='sidequest')qid=X_QUEST_BY_GIVER[title]||null;
+ if(qid&&INK_GIVER_SCENE[qid]&&INK_GIVER_SCENE[qid]!==scene)qid=null;
+ return qid;
+}
+function INK_npcQuest(n){return n.questId||INK_questFor(GAME.scene,n.title,n.kind,null)}
+/* 外层地图 NPC 重建：与蓝本同 id 公式（<scene>_<kind>_<i>_<title>），选角走归属修正链 */
+function INK_makeMapNpcs(scene){
+ const m=MAP_DEFS[scene];
+ if(!m||!m.groups)return;
+ RUNTIME.npcs=[];
+ m.groups.forEach((g,i)=>{
+  const kind=g[0],x=g[1],y=g[2],wantedTitle=g[3];
+  const v=INK_pickVariant(scene,kind,wantedTitle,i);
+  const title=wantedTitle||(v&&v.title)||kind;
+  const enemyId=X_enemyForNpc(kind,title,scene,i);
+  let name,visual,dialogue,fn,questId;
+  if(v){name=v.name||title;visual=v.visual||{hue:0,scale:1,robe:'#667'};dialogue=INK_fixDialogue(v,m,scene);fn=v.function||'';questId=INK_questFor(scene,title,kind,v)}
+  else{name=title;visual={hue:0,scale:1,robe:'#667'};dialogue=['这里是'+m.name+'。','江湖路远。'];fn='';questId=INK_questFor(scene,title,kind,null)}
+  RUNTIME.npcs.push({id:`${scene}_${kind}_${i}_${title}`,kind,x,y,baseX:x,baseY:y,w:30,h:42,name,title,region:m.name,visual,dialogue,function:fn,questId,enemyId,alive:!GAME.defeated[`${scene}_${kind}_${i}_${title}`],wander:kind==='rumor'||kind==='enemy'||kind==='gather',phase:seeded(i*23)*TAU});
+ });
+}
 const INK_oldBuildScene=buildScene;
 buildScene=function(){
  let scene=GAME.scene,interiorDef=null;
@@ -506,6 +597,7 @@ buildScene=function(){
  INK_oldBuildScene();
  const m0=MAP_DEFS[scene];
  if(m0)for(const n of RUNTIME.npcs)if(!n.region)n.region=m0.name;
+ if(!interiorDef)INK_makeMapNpcs(scene);
  if(interiorDef){
   RUNTIME.objects=RUNTIME.objects.filter(o=>o.kind!=='tree'&&o.kind!=='rock');
   const npcs=INK_npcsForBuilding(interiorDef.outerScene,interiorDef.bIndex);
@@ -568,11 +660,14 @@ findNearest=function(){
  let best=null,bd=78;
  for(const n of RUNTIME.npcs){if(!n.alive)continue;let d=Math.hypot(GAME.x-n.x,GAME.y-n.y);if(d<bd){bd=d;best={type:'npc',obj:n}}}
  for(const g of RUNTIME.gathers){let d=Math.hypot(GAME.x-g.x,GAME.y-g.y);if(d<bd){bd=d;best={type:'gather',obj:g}}}
+ for(const o of RUNTIME.objects){
+  if(o.kind==='deco'&&o.deco==='cushion'){let d=Math.hypot(GAME.x-(o.x+o.w/2),GAME.y-(o.y+o.h/2));if(d<64&&d<bd){bd=d;best={type:'cushion',obj:o}}}
+ }
  for(const o of RUNTIME.objects){if(o.kind!=='building')continue;let nx=clamp(GAME.x,o.x,o.x+o.w),ny=clamp(GAME.y,o.y,o.y+o.h);let d=Math.hypot(GAME.x-nx,GAME.y-ny);if(d<bd+14){bd=d;best={type:'building',obj:o}}}
  RUNTIME.nearest=best;
  const tip=$('#interactTip');
  if(best){
-  let label=best.type==='npc'?(best.obj.name+' · '+best.obj.title):best.type==='gather'?('采集 '+ITEMS[best.obj.item].name):('进入 '+best.obj.name);
+  let label=best.type==='npc'?(best.obj.name+' · '+best.obj.title):best.type==='gather'?('采集 '+ITEMS[best.obj.item].name):best.type==='cushion'?'在蒲团上打坐':('进入 '+best.obj.name);
   tip.textContent='E / 交互：'+label;tip.classList.add('show');
  }else tip.classList.remove('show');
 };
@@ -582,6 +677,7 @@ interact=function(){
  const n=RUNTIME.nearest;
  if(!n){message('附近没有可交互目标',700);return}
  if(n.type==='gather'){gather(n.obj);return}
+ if(n.type==='cushion'){INK_openMeditate();return}
  if(n.type==='building'){INK_enterBuilding(n.obj);return}
  const npc=n.obj;
  if(npc.enemyId){if(!npc.alive)return;startCombat(npc.enemyId,{npcId:npc.id});return}
@@ -602,12 +698,113 @@ X_SIDEQUESTS.hermit.req=()=>GAME.level>=12&&GAME.insight>=15;
 X_SIDEQUESTS.island.req=()=>GAME.insight>=18;
 X_SIDEQUESTS.capital.req=()=>GAME.fame>=80&&GAME.morality>=10;
 X_SIDEQUESTS.heroletters.req=()=>GAME.faction!=='none'&&GAME.fame>=60&&hasItem('recommend',1);
-const INK_oldSideQuestAt=X_sideQuestAt;
-X_sideQuestAt=function(n){
- const id=n.questId||X_QUEST_BY_GIVER[n.title];
+const INK_SQ_REQ={
+ medicine:()=>'金创药 ×1（当前 '+(GAME.inventory.heal||0)+'/1）',
+ hairpin:()=>'银花簪 ×1（当前 '+(GAME.inventory.hairpin||0)+'/1）',
+ herbs:()=>'山草药 ×4（当前 '+(GAME.inventory.herb||0)+'/4）',
+ wood:()=>'硬木 ×4（当前 '+(GAME.inventory.wood||0)+'/4）',
+ miner:()=>'铁矿石 ×6（当前 '+(GAME.inventory.ore||0)+'/6）',
+ hostage:()=>'击败黑风寨主'+(GAME.flags.banditBoss?'（已完成）':'（未完成）'),
+ fishing:()=>'江鲫 ×3（当前 '+(GAME.inventory.fish||0)+'/3）',
+ ginseng:()=>'老山参 ×2（当前 '+(GAME.inventory.ginseng||0)+'/2）',
+ tomb:()=>'古墓残卷 ×1（当前 '+(GAME.inventory.tomb_page||0)+'/1）',
+ island:()=>'悟性≥18（当前 '+GAME.insight+'）、火折子 ×1（当前 '+(GAME.inventory.torch||0)+'/1）',
+ capital:()=>'名声≥80（当前 '+GAME.fame+'）、善恶≥10（当前 '+GAME.morality+'）',
+ emei:()=>'山草药 ×5（当前 '+(GAME.inventory.herb||0)+'/5）、老山参 ×1（当前 '+(GAME.inventory.ginseng||0)+'/1）',
+ camel:()=>'蛇毒囊 ×3（当前 '+(GAME.inventory.venom||0)+'/3）、解毒散 ×1（当前 '+(GAME.inventory.antidote||0)+'/1）',
+ hermit:()=>'等级≥12（当前 '+GAME.level+'）、悟性≥15（当前 '+GAME.insight+'）',
+ heroletters:()=>'已入门派'+(GAME.faction!=='none'?'（是）':'（否）')+'、名声≥60（当前 '+GAME.fame+'）、门派荐书 ×1（当前 '+(GAME.inventory.recommend||0)+'/1）'
+};
+function INK_sqProgressText(id){
  const q=X_SIDEQUESTS[id];
- if(q&&!GAME.expansion.sideQuests[id]&&q.req&&!q.req()){toast('条件未满足：'+q.desc,'warn');return}
- return INK_oldSideQuestAt(n);
+ if(!q)return '';
+ if(q.progress){
+  const v=X_progressValue(q),need=q.progress.need||1;
+  let what='';
+  switch(q.progress.type){
+   case 'kill':what='击败'+((ENEMIES[q.progress.target]||{}).name||q.progress.target);break;
+   case 'gather':what='收集'+((ITEMS[q.progress.target]||{}).name||q.progress.target);break;
+   case 'visit':what='抵达'+((MAP_DEFS[q.progress.target]||{}).name||q.progress.target);break;
+   case 'quiz':what='文试答对';break;
+   case 'gamble':what='赌场胜局';break;
+   default:what=q.desc;
+  }
+  return what+'（进度 '+Math.min(v,need)+'/'+need+'）';
+ }
+ if(INK_SQ_REQ[id])return INK_SQ_REQ[id]();
+ return q.desc;
+}
+function INK_sqShowProgress(id,q,st,mode){
+ const el=$('#dialogText');
+ if(!el)return;
+ if(mode==='unmet'){el.textContent='【'+q.name+'】接取条件未满足——'+INK_sqProgressText(id);toast('条件未满足：'+INK_sqProgressText(id),'warn');return}
+ if(mode==='accepted'){el.textContent='【'+q.name+'】已接取！目标：'+q.desc+'　尚未达成：'+INK_sqProgressText(id);return}
+ if(mode==='done'){el.textContent='【'+q.name+'】已完成！'+q.rewardText;return}
+ el.textContent='【'+q.name+'】尚未达成：'+INK_sqProgressText(id);
+}
+X_sideQuestAt=function(n){
+ const id=INK_npcQuest(n);
+ const q=X_SIDEQUESTS[id];
+ if(!q){toast('对方暂时没有新的委托','warn');return}
+ const bag=GAME.expansion.sideQuests,st=bag[id];
+ if(!st){
+  if(q.req&&!q.req()){INK_sqShowProgress(id,q,null,'unmet');return}
+  bag[id]={status:'active',ready:X_ready(q),acceptedDay:GAME.time.day};
+  toast('接取支线：'+q.name,'good');
+  INK_sqShowProgress(id,q,bag[id],'accepted');
+  RUNTIME.dirtyHud=true;
+  renderDialogChoices(true);
+  return;
+ }
+ if(st.status==='completed'){toast('这桩事已经办妥','good');return}
+ st.ready=X_ready(q);
+ if(!st.ready){INK_sqShowProgress(id,q,st,'progress');renderDialogChoices(true);RUNTIME.dirtyHud=true;return}
+ q.reward();st.status='completed';st.ready=true;GAME.expansion.completedSide++;GAME.exp+=55;levelUpCheck();
+ toast('完成支线：'+q.name+' · '+q.rewardText,'good');
+ INK_sqShowProgress(id,q,st,'done');
+ renderDialogChoices(true);
+ RUNTIME.dirtyHud=true;
+};
+renderDialogChoices=function(done=false){
+ const box=$('#dialogChoices');box.innerHTML='';const d=UI.dialogData;if(!d)return;const n=d.npc;
+ if(!done){box.appendChild(btn('继续',advanceDialog,'primary'));box.appendChild(btn('告辞',closeDialog));return}
+ const add=(t,f,c='')=>box.appendChild(btn(t,()=>f(),c));
+ if(n.kind==='sidequest'){
+  const id=INK_npcQuest(n);
+  const q=X_SIDEQUESTS[id];
+  const st=(GAME.expansion.sideQuests||{})[id];
+  if(q&&!(st&&st.status==='completed')){
+   let label='询问委托',cls='primary';
+   if(st){
+    const ready=X_ready(q);
+    label=ready?'交付委托':'查看进度';
+    cls=ready?'primary':'';
+   }
+   add(label,()=>X_sideQuestAt(n),cls);
+  }
+ }
+ if(n.kind==='bank')add('钱庄存取',X_bankAt,'primary');
+ if(n.kind==='pawn')add('典当材料',X_pawnAt,'primary');
+ if(n.kind==='court')add('协理公务',X_courtAt,'primary');
+ if(n.kind==='librarian')add('抄阅藏书',X_librarianAt,'primary');
+ if(n.kind==='craft')add('制作物品',X_craftAt,'primary');
+ if(n.kind==='merchant')add('看看货物',()=>{closeDialog();openShop(n.title.includes('药')?'medicine':n.title.includes('武器')?'weapon':'general')},'primary');
+ if(n.kind==='blackmarket')add('看看暗货',()=>{closeDialog();openShop('black')},'primary');
+ if(n.kind==='inn'||n.kind==='rest')add('休息恢复',()=>restAt(n));
+ if(n.kind==='healer')add('治疗伤势',()=>healAt(n));
+ if(n.kind==='smith')add('锻造强化',()=>smithAt(n));
+ if(n.kind==='scholar')add('参加文试',()=>{closeDialog();openQuiz()});
+ if(n.kind==='teacher')add('请教武功',()=>learnAt(n));
+ if(n.kind==='leader')add(GAME.faction==='none'?'请求拜师':'请掌门指点',()=>factionAt(n));
+ if(n.kind==='officer')add('查看悬赏',()=>officerAt(n));
+ if(n.kind==='escort')add('承接押镖',()=>escortAt(n));
+ if(n.kind==='gambler')add('押大小',()=>gambleAt(n));
+ if(n.kind==='transport')add('乘船远行',()=>transportAt(n));
+ if(n.kind==='hero')add('英雄坛事务',()=>heroAt(n),'primary');
+ if(n.kind==='gate')add('询问通行',()=>gateAt(n));
+ if(n.kind==='secret')add('请教奇遇',()=>{GAME.expansion.secrets++;secretAt(n)});
+ if(n.kind==='rumor')add('打听消息',()=>rumorAt(n));
+ add('告辞',closeDialog)
 };
 function INK_sidequestMarker(id){
  const q=X_SIDEQUESTS[id];
@@ -628,38 +825,176 @@ function INK_npcFemale(n){
 }
 function INK_npcMarker(n){
  let m=null;
- if(n.questId||n.kind==='sidequest')m=INK_sidequestMarker(n.questId||X_QUEST_BY_GIVER[n.title]);
+ if(n.questId||n.kind==='sidequest')m=INK_sidequestMarker(INK_npcQuest(n));
  if(!m&&n.kind==='officer')m=(GAME.flags.banditBoss&&hasItem('bandit_seal',1))?{ch:'？',color:'#e9c96a'}:{ch:'！',color:'#e9c96a'};
  if(!m&&(n.kind==='quest'||n.kind==='hero'||n.kind==='leader'))m={ch:'！',color:'#e9c96a'};
  return m;
 }
 function INK_markerPriority(m){return m.color==='#e9c96a'&&m.ch==='？'?4:m.color==='#8f9a92'&&m.ch==='？'?3:m.color==='#e9c96a'?2:1}
 const INK_ITEM_TYPES={weapon:'武器',armor:'防具',trinket:'饰品',material:'材料',food:'食物',medicine:'丹药',throw:'暗器',tool:'工具',quest:'任务',book:'秘籍'};
-renderItems=function(body){
- const grid=document.createElement('div');grid.className='itemGrid';
- const entries=Object.entries(GAME.inventory).sort((a,b)=>(ITEMS[a[0]]?.type||'').localeCompare(ITEMS[b[0]]?.type||''));
- if(!entries.length){grid.innerHTML='<div class="muted">行囊空空如也</div>'}
- entries.forEach(([id,n])=>{
-  const it=ITEMS[id],cell=document.createElement('div');cell.className='itemCell';
-  cell.innerHTML='<div class="itemName">'+it.name+'</div><div class="itemCount">×'+n+'</div><div class="itemType">'+(INK_ITEM_TYPES[it.type]||it.type)+'</div><div class="itemDesc">'+it.desc+'</div>';
-  const acts=document.createElement('div');acts.className='itemActs';
-  if(['weapon','armor','trinket'].includes(it.type))acts.appendChild(btn('装备',()=>{equip(id);renderMenuTab('items')},'primary'));
-  if(['medicine','food','book'].includes(it.type))acts.appendChild(btn('使用',()=>{useItem(id);renderMenuTab('items')},'primary'));
-  if(!['quest'].includes(it.type))acts.appendChild(btn('丢弃',()=>{removeItem(id,1);renderMenuTab('items')}));
-  cell.appendChild(acts);grid.appendChild(cell);
+const INK_ITEM_SLOT_COUNT=30;
+const INK_EQUIP_SLOTS=[['weapon','武 器'],['armor','防 具'],['trinket','饰 品']];
+const INK_STAT_FIELDS=[['攻击','atk'],['防御','def'],['福缘','luck'],['气血','hp'],['内力','mp']];
+function INK_equippedIds(){return INK_EQUIP_SLOTS.map(s=>GAME.equipment[s[0]]).filter(Boolean)}
+function INK_itemStatText(it){
+ const parts=[];
+ for(const [label,key] of INK_STAT_FIELDS){if(it[key]!==undefined)parts.push(label+' '+it[key])}
+ return parts.join(' · ');
+}
+function INK_equipBar(){
+ const bar=document.createElement('div');bar.className='equipBar';
+ INK_EQUIP_SLOTS.forEach(([slot,label])=>{
+  const id=GAME.equipment[slot];
+  const it=id?ITEMS[id]:null;
+  const cell=document.createElement('div');cell.className='equipSlot'+(it?'':' empty');
+  let inner='<div class="equipSlotLabel">'+label+'</div>';
+  if(it){
+   inner+='<div class="itemName">'+it.name+'</div><div class="equipStat">'+(INK_itemStatText(it)||it.desc)+'</div>';
+   cell.onclick=()=>INK_openEquipCompare(id);
+  }else{
+   inner+='<div class="muted">未装备</div>';
+  }
+  cell.innerHTML=inner;
+  bar.appendChild(cell);
  });
+ return bar;
+}
+function INK_equipItem(id){
+ const it=ITEMS[id];
+ if(!it||!hasItem(id))return;
+ const slot=it.type;
+ if(!INK_EQUIP_SLOTS.some(s=>s[0]===slot))return;
+ const old=GAME.equipment[slot];
+ if(old===id)return;
+ removeItem(id,1);
+ if(old&&!GAME.inventory[old])addItem(old,1);
+ GAME.equipment[slot]=id;
+ toast('已装备 '+it.name,'good');
+ closeModal('equipModal');
+ renderMenuTab('items');
+ RUNTIME.dirtyHud=true;
+}
+function INK_unequipSlot(slot){
+ const id=GAME.equipment[slot];
+ if(!id)return;
+ GAME.equipment[slot]=null;
+ if(!GAME.inventory[id])addItem(id,1);
+ toast('已卸下 '+ITEMS[id].name,'good');
+ closeModal('equipModal');
+ renderMenuTab('items');
+ RUNTIME.dirtyHud=true;
+}
+function INK_openEquipCompare(id){
+ const it=ITEMS[id];
+ if(!it)return;
+ const slot=it.type;
+ const curId=GAME.equipment[slot];
+ const self=curId===id;
+ const cur=self?null:curId?ITEMS[curId]:null;
+ const body=$('#equipBody');
+ body.innerHTML='';
+ const statRow=(itm,oldIt)=>{
+  let html='';
+  for(const [label,key] of INK_STAT_FIELDS){
+   if(itm[key]===undefined&&!(oldIt&&oldIt[key]!==undefined))continue;
+   const v=itm[key]!==undefined?itm[key]:'—';
+   let diff='';
+   if(oldIt&&oldIt[key]!==undefined&&itm[key]!==undefined&&oldIt[key]!==itm[key])diff=' <span class="'+(itm[key]>oldIt[key]?'ok':'bad')+'">('+(itm[key]>oldIt[key]?'+':'')+(itm[key]-oldIt[key])+')</span>';
+   html+='<div class="kv"><b>'+label+'</b><span>'+v+diff+'</span></div>';
+  }
+  return html;
+ };
+ if(self){
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML='<h3>'+it.name+'</h3><div class="itemType">'+INK_ITEM_TYPES[it.type]+'</div>'+statRow(it,null)+'<div class="itemDesc">'+it.desc+'</div>';
+  body.appendChild(card);
+  const acts=document.createElement('div');acts.style.cssText='display:flex;gap:7px;margin-top:12px;justify-content:center';
+  acts.appendChild(btn('卸 下',()=>INK_unequipSlot(slot),'primary'));
+  acts.appendChild(btn('取 消',()=>closeModal('equipModal')));
+  body.appendChild(acts);
+  openModal('equipModal');
+  return;
+ }
+ const grid=document.createElement('div');grid.className='grid2';
+ const curCard=document.createElement('div');curCard.className='compareCard cur';
+ curCard.innerHTML='<h3>当前装备 · '+(INK_EQUIP_SLOTS.find(s=>s[0]===slot)[1])+'</h3>'+(cur?'<div class="itemName">'+cur.name+'</div>'+statRow(cur,null)+'<div class="itemDesc">'+cur.desc+'</div>':'<p class="muted">未装备</p>');
+ grid.appendChild(curCard);
+ const newCard=document.createElement('div');newCard.className='compareCard';
+ newCard.innerHTML='<h3>候选装备</h3><div class="itemName">'+it.name+'</div><div class="itemType">'+INK_ITEM_TYPES[it.type]+'</div>'+statRow(it,cur)+'<div class="itemDesc">'+it.desc+'</div>';
+ grid.appendChild(newCard);
  body.appendChild(grid);
+ const acts=document.createElement('div');acts.style.cssText='display:flex;gap:7px;margin-top:12px;justify-content:center';
+ acts.appendChild(btn('装 备',()=>INK_equipItem(id),'primary'));
+ acts.appendChild(btn('丢 弃',()=>{removeItem(id,1);closeModal('equipModal');renderMenuTab('items')},'danger'));
+ acts.appendChild(btn('取 消',()=>closeModal('equipModal')));
+ body.appendChild(acts);
+ openModal('equipModal');
+}
+renderItems=function(body){
+ const eqIds=INK_equippedIds();
+ body.appendChild(INK_equipBar());
+ const grid=document.createElement('div');grid.className='itemGrid';
+ const entries=Object.entries(GAME.inventory).filter(([id])=>!eqIds.includes(id)).sort((a,b)=>(ITEMS[a[0]]?.type||'').localeCompare(ITEMS[b[0]]?.type||''));
+ const slots=Math.max(INK_ITEM_SLOT_COUNT,Math.ceil(entries.length/6)*6);
+ for(let i=0;i<slots;i++){
+  if(i<entries.length){
+   const id=entries[i][0],n=entries[i][1];
+   const it=ITEMS[id],cell=document.createElement('div');cell.className='itemCell';
+   const equipable=['weapon','armor','trinket'].includes(it.type);
+   if(equipable)cell.classList.add('equipable');
+   cell.innerHTML='<div class="itemName">'+it.name+'</div><div class="itemCount">×'+n+'</div><div class="itemType">'+(INK_ITEM_TYPES[it.type]||it.type)+'</div><div class="itemDesc">'+it.desc+'</div>';
+   const acts=document.createElement('div');acts.className='itemActs';
+   if(equipable){
+    cell.onclick=()=>INK_openEquipCompare(id);
+    const hint=document.createElement('span');
+    hint.className='muted';
+    hint.style.cssText='font-size:10px;flex:1;align-self:center';
+    hint.textContent='点击比对装备';
+    acts.appendChild(hint);
+   }else{
+    if(['medicine','food','book'].includes(it.type))acts.appendChild(btn('使用',()=>{useItem(id);renderMenuTab('items')},'primary'));
+    if(!['quest'].includes(it.type))acts.appendChild(btn('丢弃',()=>{removeItem(id,1);renderMenuTab('items')}));
+   }
+   cell.appendChild(acts);grid.appendChild(cell);
+  }else{
+   const cell=document.createElement('div');cell.className='itemCell empty';
+   cell.textContent='空 格';
+   grid.appendChild(cell);
+  }
+ }
+ body.appendChild(grid);
+ const note=document.createElement('div');
+ note.className='muted';
+ note.style.cssText='margin-top:8px;font-size:11px;text-align:right';
+ note.textContent='已装备 '+eqIds.length+' 件 · 行囊 '+slots+' 格 · 已用 '+entries.length+' 格';
+ body.appendChild(note);
 };
-const INK_oldRenderQuests=renderQuests;
 renderQuests=function(body){
- INK_oldRenderQuests(body);
+ const tk=INK_effectiveTrackKey();
+ const trackBtn=(key,active,disabled)=>{
+  if(disabled)return null;
+  const b=btn(active?'跟踪中':'跟踪',()=>INK_setTrack(key),active?'primary':'');
+  if(active)b.style.opacity='.85';
+  return b;
+ };
+ const list=document.createElement('div');list.className='list';
+ Object.entries(GAME.quests).forEach(([id,q])=>{
+  const done=q.stage>=q.steps.length;
+  const row=document.createElement('div');row.className='card';
+  row.innerHTML='<h3>'+(done?'✓ ':'')+q.name+'</h3>'+q.steps.map((s,i)=>'<p class="'+(i<q.stage?'ok':i===q.stage?'gold':'muted')+'">'+(i<q.stage?'✓':i===q.stage?'▸':'·')+' '+s+'</p>').join('')+'<div class="divider"></div><small class="muted">奖励：'+q.reward+'</small>';
+  const acts=document.createElement('div');acts.style.cssText='display:flex;gap:6px;margin-top:8px;align-items:center';
+  const b=trackBtn('main:'+id,tk==='main:'+id,done);
+  if(b)acts.appendChild(b);
+  row.appendChild(acts);list.appendChild(row);
+ });
+ body.appendChild(list);
  const div=document.createElement('div');div.className='divider';body.appendChild(div);
  const head=document.createElement('h3');head.style.cssText='font-size:14px;color:#4a3a28;font-family:var(--font-serif);letter-spacing:.1em;margin:8px 0';head.textContent='支线委托';
  body.appendChild(head);
- const list=document.createElement('div');list.className='list';
+ const list2=document.createElement('div');list2.className='list';
  const items=Object.entries(X_SIDEQUESTS).map(([id,q])=>({id,q,st:(GAME.expansion.sideQuests||{})[id]}));
  const activeItems=items.filter(x=>!(x.st&&x.st.status==='completed'));
- if(!activeItems.length){list.innerHTML='<div class="card muted">可前往各地与带标记的支线人物交谈，接取江湖委托。</div>'}
+ if(!activeItems.length){list2.innerHTML='<div class="card muted">可前往各地与带标记的支线人物交谈，接取江湖委托。</div>'}
  activeItems.forEach(x=>{
   const q=x.q,st=x.st;
   let state,cls='muted';
@@ -667,25 +1002,39 @@ renderQuests=function(body){
   else if(st.ready){state='可回报';cls='gold'}
   else state='进行中';
   let prog='';
-  if(st&&q.progress){const v=X_progressValue(q),need=q.progress.need;prog=' · 进度 '+Math.min(v,need)+'/'+need}
+  if(st&&st.status!=='completed'&&!st.ready)prog=' · '+INK_sqProgressText(x.id);
   const row=document.createElement('div');row.className='card';
   row.innerHTML='<h3>'+q.name+'</h3><p>'+q.desc+'</p><small class="'+cls+'">'+state+prog+' · 奖励：'+q.rewardText+'</small>';
-  list.appendChild(row);
+  const acts=document.createElement('div');acts.style.cssText='display:flex;gap:6px;margin-top:8px';
+  const b=trackBtn('sq:'+x.id,tk==='sq:'+x.id,false);
+  if(b)acts.appendChild(b);
+  row.appendChild(acts);list2.appendChild(row);
  });
- body.appendChild(list);
+ body.appendChild(list2);
 };
 const INK_oldRefreshHud=refreshHud;
 refreshHud=function(){
  INK_oldRefreshHud();
- let activeCount=0,readyCount=0;
- if(GAME.expansion&&GAME.expansion.sideQuests){
-  for(const [id,st] of Object.entries(GAME.expansion.sideQuests)){
-   if(st.status==='completed')continue;
-   activeCount++;
-   if(st.ready)readyCount++;
-  }
+ $('#questHint').innerHTML=INK_trackHint();
+ const inj=GAME.status.injury||0,eff=INK_effMaxHp();
+ $('#hpBar').style.width=(GAME.hp/eff*100)+'%';
+ $('#hpText').textContent=`${Math.ceil(GAME.hp)}/${eff}`;
+ const line=$('#injuryLine');
+ if(line){
+  if(inj>0){line.style.display='';$('#injuryBar').style.width=(inj/GAME.maxHp*100)+'%';$('#injuryText').textContent=inj}
+  else line.style.display='none';
  }
- if(activeCount)$('#questHint').innerHTML+='<br><span class="gold">支线 '+activeCount+' 进行中'+(readyCount?' · '+readyCount+' 可回报':'')+'</span>';
+ const fat=GAME.status.fatigue||0,drk=GAME.status.drunk||0;
+ const fl=$('#fatigueLine');
+ if(fl){
+  if(fat>0){fl.style.display='';$('#fatigueBar').style.width=Math.min(100,fat)+'%';$('#fatigueText').textContent=Math.floor(fat)}
+  else fl.style.display='none';
+ }
+ const dl=$('#drunkLine');
+ if(dl){
+  if(drk>0){dl.style.display='';$('#drunkBar').style.width=Math.min(100,drk)+'%';$('#drunkText').textContent=Math.floor(drk)}
+  else dl.style.display='none';
+ }
 };
 
 /* ===== 仙侠水墨版：独立存档系统（独立ID、不限数量、互不覆盖） ===== */
@@ -775,7 +1124,7 @@ function INK_uiContinue(){
 }
 showHelp=function(){
  const body=$('#helpBody');
- body.innerHTML='<div class="card"><h3>操作说明 · 仙侠水墨版</h3><p><b>移动：</b>WASD / 方向键；手机使用左下虚拟摇杆，连续平面移动。</p><p><b>交互：</b>E / 空格 / 手机「交互」；可进入建筑、与NPC对话、采集材料。</p><p><b>菜单：</b>M / ESC / 手机「菜单」；查看状态、物品、武功、任务、门派、地图、江湖志。</p><p><b>疾行：</b>Shift / 手机「疾行」，持续消耗体力。</p><p><b>战斗：</b>回合制：攻击、武功、防御、物品、逃跑；身法影响先手命中闪避。</p><p><b>存档：</b>每局独立ID，自动存档随行；可无限另存新档位，互不覆盖。</p><p><b>脱困：</b>若被地形卡住，菜单 → 系统 → 脱困挪移。</p></div>';
+ body.innerHTML='<div class="card"><h3>操作说明 · 仙侠水墨版</h3><p><b>移动：</b>WASD / 方向键；手机使用左下虚拟摇杆。移动是连续 2D 平面，不是格子步进。</p><p><b>交互：</b>E / 空格 / 手机「交互」；靠近 NPC、采集点、建筑入口即可。</p><p><b>菜单：</b>M / ESC / 手机「菜单」；查看状态、物品、武功、任务、门派、地图、江湖志与系统。</p><p><b>疾行：</b>Shift / 手机「疾行」，持续消耗体力；久奔会积累疲惫。</p><p><b>战斗：</b>回合制，可攻击、使用武功、防御、用物品或逃跑。身法影响先手、命中与闪避，福缘影响会心与额外掉落。</p><p><b>内伤与打坐：</b>战败会落下内伤，气血上限受损；靠近室内蒲团按交互、系统菜单「打坐运功」或按 K 键可打坐疗伤（免费但耗时，室内/门派效率更高，荒郊野外易被打断），也可找郎中付费根治。</p><p><b>状态休整：</b>奔波会积累饥饿，吃包子/干粮可充饥；疾行与鏖战会积累疲惫，疲惫过高则脚步迟缓、身法下降，客栈休息或打坐可消疲；米酒少饮提神、贪杯易醉，醉后命中失准、无法打坐，睡一觉醒酒。</p><p><b>江湖舆图：</b>点击右上角小地图打开；悬停场景查看状态，点击场景看详情并「标记此地」——标记后脚下箭头与任务提示自动指引路线；图上有任务目标标记与推荐路线虚线。</p><p><b>任务跟踪：</b>任务列表点「跟踪」，主角脚下会出现箭头——目标在本图直指目标，在别处则指向地图传送点；右上角小地图同步标出目标。点击右上角任务提示框可直接打开任务列表。</p><p><b>存档：</b>每局独立ID，自动存档随行；可无限另存新档位，互不覆盖。</p><p><b>音乐：</b>内置《太微问道录》同源双轨仙侠 BGM，系统菜单「丝竹之音」可调音量。</p><p><b>脱困：</b>若被地形卡住，菜单 → 系统 → 脱困挪移。</p><p><b>推进：</b>新手村 → 临安城 → 门派/悬赏 → 黑风寨 → 英雄帖 → 英雄坛排位与坛主。</p></div>';
  openModal('helpModal');
 };
 try{$('#newBtn').onclick=INK_uiNewGame}catch(e){}
@@ -786,6 +1135,15 @@ const INK_oldLoadState=loadState;
 loadState=function(data){
  INK_oldLoadState(data);
  if(GAME&&!GAME.saveId)GAME.saveId=INK_newSaveId();
+ if(GAME.status.injury===undefined)GAME.status.injury=0;
+ if(GAME.status.fatigue===undefined)GAME.status.fatigue=0;
+ if(GAME.status.drunk===undefined)GAME.status.drunk=0;
+ GAME.status.fatigue=Math.max(0,Math.min(100,GAME.status.fatigue||0));
+ GAME.status.drunk=Math.max(0,Math.min(100,GAME.status.drunk||0));
+ if(GAME.hp>INK_effMaxHp())GAME.hp=INK_effMaxHp();
+ if(GAME.waypoint===undefined)GAME.waypoint=null;
+ if(GAME.waypoint&&!MAP_DEFS[GAME.waypoint])GAME.waypoint=null;
+ RUNTIME.statusPrev=null;RUNTIME._lastFat=undefined;RUNTIME._lastDrunk=undefined;
  INK_unstuckCheck();
 };
 const INK_oldStartNew=startNew;
@@ -817,9 +1175,26 @@ function INK_unstuck(){
 }
 
 /* ===== 仙侠水墨版：中式建筑绘制（白墙青瓦 / 红柱殿宇 / 牌坊门楼 / 凉亭） ===== */
-function INK_roof(g,x,y,w,h){
+/* 建筑配色：墙体/屋顶各多色组合，按名称+序号确定性选取，同档读档不变 */
+const INK_HOUSE_WALL=['#ece4cd','#e0d3ad','#cfd6c0','#d9c6a2'];
+const INK_HOUSE_ROOF=['#3b3e3a','#43564e','#4a4038','#3e4a56'];
+const INK_HALL_WALL=['#6d4a30','#5f4230','#7a5238','#63412e'];
+function INK_light(hex,f){if(!hex||hex[0]!=='#')return hex;const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;const m=c=>Math.floor(c+(255-c)*(f||.25));return 'rgb('+m(r)+','+m(g)+','+m(b)+')'}
+function INK_rgba(hex,a){if(!hex||hex[0]!=='#')return hex;const n=parseInt(hex.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+function INK_buildPalette(o){
+ const s=String(o.name||''),idx=parseInt(String(o.id||'0').slice(1),10)||0;
+ let h=0;
+ for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i)+idx*131)%999983;
+ return{
+  wall:INK_HOUSE_WALL[Math.floor(seeded(h)*INK_HOUSE_WALL.length)%INK_HOUSE_WALL.length],
+  roof:INK_HOUSE_ROOF[Math.floor(seeded(h+7)*INK_HOUSE_ROOF.length)%INK_HOUSE_ROOF.length],
+  wallHall:INK_HALL_WALL[Math.floor(seeded(h+13)*INK_HALL_WALL.length)%INK_HALL_WALL.length]
+ };
+}
+function INK_roof(g,x,y,w,h,color){
+ color=color||'#3b3e3a';
  const rl=x+w*.13,rr=x+w*.87,ridgeY=y-h;
- g.fillStyle='#3b3e3a';
+ g.fillStyle=color;
  g.beginPath();
  g.moveTo(x,y+3);
  g.quadraticCurveTo(x+w*.24,y-h*.18,rl,ridgeY+2);
@@ -837,10 +1212,10 @@ function INK_roof(g,x,y,w,h){
   g.lineTo(x+w-(x+w-rr)*t,y+4-(y+4-ridgeY)*t);
   g.stroke();
  }
- g.fillStyle='#51554f';
+ g.fillStyle=INK_light(color,.22);
  g.fillRect(rl-7,ridgeY-4,rr-rl+14,8);
- g.fillStyle='#63675f';g.fillRect(rl-7,ridgeY-4,rr-rl+14,3);
- g.fillStyle='#51554f';
+ g.fillStyle=INK_light(color,.3);g.fillRect(rl-7,ridgeY-4,rr-rl+14,3);
+ g.fillStyle=INK_light(color,.22);
  g.beginPath();g.moveTo(rl-7,ridgeY-4);g.quadraticCurveTo(rl-15,ridgeY-9,rl-20,ridgeY-16);g.lineTo(rl-13,ridgeY-5);g.closePath();g.fill();
  g.beginPath();g.moveTo(rr+7,ridgeY-4);g.quadraticCurveTo(rr+15,ridgeY-9,rr+20,ridgeY-16);g.lineTo(rr+13,ridgeY-5);g.closePath();g.fill();
  g.strokeStyle='rgba(24,28,24,.8)';g.lineWidth=2;
@@ -860,14 +1235,14 @@ function INK_window(g,wx,wy,ww,wh){
  g.strokeRect(wx,wy,ww,wh);
 }
 function INK_house(o){
- const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name;
+ const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name,pal=INK_buildPalette(o);
  g.save();
  g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(x+w/2,y+h+10,w*.56,h*.1,0,0,TAU);g.fill();
  g.fillStyle='#5b554c';g.fillRect(x-10,y+h-9,w+20,9);
  g.strokeStyle='rgba(35,40,36,.5)';g.lineWidth=1;g.strokeRect(x-10,y+h-9,w+20,9);
  g.fillStyle='#6d675c';g.fillRect(x-10,y+h-9,w+20,3);
  const wallTop=y+h*.46;
- g.fillStyle='#ece4cd';g.fillRect(x,wallTop,w,h*.54);
+ g.fillStyle=pal.wall;g.fillRect(x,wallTop,w,h*.54);
  const wg=g.createLinearGradient(x,0,x+w,0);
  wg.addColorStop(0,'rgba(120,100,70,.14)');wg.addColorStop(.18,'rgba(255,252,240,0)');wg.addColorStop(.82,'rgba(255,252,240,0)');wg.addColorStop(1,'rgba(120,100,70,.14)');
  g.fillStyle=wg;g.fillRect(x,wallTop,w,h*.54);
@@ -886,19 +1261,19 @@ function INK_house(o){
  g.beginPath();g.arc(dx+dw*.75,y+h*.86,2.5,0,TAU);g.stroke();
  if(w>=300){g.fillStyle='#a03a2e';g.fillRect(dx-12,wallTop+h*.08,7,y+h*.92-wallTop-h*.08);g.fillRect(dx+dw+5,wallTop+h*.08,7,y+h*.92-wallTop-h*.08)}
  INK_plaque(g,x+w/2,wallTop+2,Math.max(44,w*.3),name);
- INK_roof(g,x-16,wallTop,w+32,h*.36);
+ INK_roof(g,x-16,wallTop,w+32,h*.36,pal.roof);
  g.fillStyle='#8a8a82';g.fillRect(dx-8,y+h-6,dw+16,6);
  g.restore();
  g.textAlign='left';g.textBaseline='alphabetic';
 }
 function INK_hall(o){
- const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name;
+ const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name,pal=INK_buildPalette(o);
  g.save();
  g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(x+w/2,y+h+12,w*.56,h*.1,0,0,TAU);g.fill();
  g.fillStyle='#57534a';g.fillRect(x-14,y+h-11,w+28,11);
  g.strokeStyle='rgba(35,40,36,.5)';g.lineWidth=1;g.strokeRect(x-14,y+h-11,w+28,11);
  const wallTop=y+h*.44;
- g.fillStyle='#6d4a30';g.fillRect(x,wallTop,w,h*.56);
+ g.fillStyle=pal.wallHall;g.fillRect(x,wallTop,w,h*.56);
  const wg=g.createLinearGradient(x,0,x+w,0);
  wg.addColorStop(0,'rgba(30,18,10,.2)');wg.addColorStop(.5,'rgba(255,240,210,.05)');wg.addColorStop(1,'rgba(30,18,10,.2)');
  g.fillStyle=wg;g.fillRect(x,wallTop,w,h*.56);
@@ -922,14 +1297,14 @@ function INK_hall(o){
  g.fillStyle='rgba(255,220,170,.14)';
  for(let k=0;k<5;k++)g.fillRect(x+w*(.08+.21*k)-pillarW/2,wallTop-2,2,h*.58);
  const eaveY=wallTop;
- if(w>=520)INK_roof(g,x+w*.12,eaveY-h*.2,w*.76,h*.16);
- INK_roof(g,x-20,eaveY,w+40,h*.28);
+ if(w>=520)INK_roof(g,x+w*.12,eaveY-h*.2,w*.76,h*.16,pal.roof);
+ INK_roof(g,x-20,eaveY,w+40,h*.28,pal.roof);
  g.fillStyle='#8a8a82';g.fillRect(dx-8,y+h-7,dw+16,7);
  g.restore();
  g.textAlign='left';g.textBaseline='alphabetic';
 }
 function INK_gate(o){
- const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name;
+ const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name,pal=INK_buildPalette(o);
  g.save();
  g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(x+w/2,y+h+10,w*.56,h*.1,0,0,TAU);g.fill();
  g.fillStyle='#57534a';g.fillRect(x-10,y+h-8,w+20,8);
@@ -939,16 +1314,16 @@ function INK_gate(o){
  g.fillRect(x+10,beamY+6,13,h*.8);g.fillRect(x+w-23,beamY+6,13,h*.8);
  g.fillStyle='rgba(255,220,170,.18)';
  g.fillRect(x+10,beamY+6,3,h*.8);g.fillRect(x+w-23,beamY+6,3,h*.8);
- g.fillStyle='#6d4a30';g.fillRect(x+2,beamY,w-4,12);
+ g.fillStyle=pal.wallHall;g.fillRect(x+2,beamY,w-4,12);
  g.strokeStyle='rgba(40,26,16,.6)';g.lineWidth=1;g.strokeRect(x+2,beamY,w-4,12);
  INK_plaque(g,x+w/2,beamY-14,Math.max(46,w*.3),name);
- INK_roof(g,x-16,beamY,w+32,h*.2);
+ INK_roof(g,x-16,beamY,w+32,h*.2,pal.roof);
  g.fillStyle='#6d675c';g.fillRect(x-6,y+h-10,w+12,4);
  g.restore();
  g.textAlign='left';g.textBaseline='alphabetic';
 }
 function INK_ting(o){
- const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name;
+ const g=ctx,x=o.x,y=o.y,w=o.w,h=o.h,name=o.name,pal=INK_buildPalette(o);
  g.save();
  g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(x+w/2,y+h+8,w*.5,h*.12,0,0,TAU);g.fill();
  g.fillStyle='#5b554c';g.fillRect(x-8,y+h-7,w+16,7);
@@ -960,7 +1335,7 @@ function INK_ting(o){
  g.fillRect(x+6,top,2,h*.58);g.fillRect(x+w-14,top,2,h*.58);
  g.strokeStyle='rgba(107,74,46,.9)';g.lineWidth=2;
  g.beginPath();g.moveTo(x+6,top+h*.3);g.lineTo(x+w-8,top+h*.3);g.stroke();
- g.fillStyle='#3b3e3a';
+ g.fillStyle=pal.roof;
  g.beginPath();
  g.moveTo(x-18,top+6);
  g.quadraticCurveTo(x+w*.3,top-h*.34,x+w/2,y-2);
@@ -1076,7 +1451,10 @@ function render(){
  if(m.w<=w)cx=m.w/2;else cx=clamp(RUNTIME.camera.x,w/2,m.w-w/2);
  if(m.h<=h)cy=m.h/2;else cy=clamp(RUNTIME.camera.y,h/2,m.h-h/2);
  const ox=w/2-cx,oy=h/2-cy;
- ctx.save();ctx.translate(ox,oy);
+ const INK_drk=GAME.status.drunk||0;
+ let INK_shX=0,INK_shY=0;
+ if(INK_drk>40){const amp=Math.min(3.5,(INK_drk-40)*.05);INK_shX=Math.sin(now()*.011)*amp;INK_shY=Math.cos(now()*.009)*amp}
+ ctx.save();ctx.translate(ox+INK_shX,oy+INK_shY);
  drawGround(m,cx,cy,w,h);drawRoads(m);
  for(const o of RUNTIME.objects)drawObject(o);
  for(const p of RUNTIME.portals)drawPortal(p);
@@ -1085,9 +1463,11 @@ function render(){
  actors.push({type:'player',y:GAME.y,obj:GAME});
  actors.sort((a,b)=>a.y-b.y);
  for(const a of actors)a.type==='player'?drawPlayer(GAME):drawNpc(a.obj);
+ INK_drawTrackArrow();
  for(const p of RUNTIME.particles)drawParticle(ctx,p);
  ctx.restore();
  drawWeather(w,h);drawDayOverlay(w,h,m);
+ INK_drawMinimap();
 }
 function drawTitleBackdrop(g,w,h){
  g.fillStyle='#0b1815';g.fillRect(0,0,w,h);
@@ -1385,6 +1765,51 @@ function drawCombatFighter(g,x,y,player,name,color){
  g.strokeStyle='#c7b07d';g.lineWidth=2;g.beginPath();g.moveTo(sx,-6);g.lineTo(player?72:-72,-34);g.stroke();
  g.restore();
 }
+/* ===== 仙侠水墨版：可交互世界地图（悬停/点击详情/任务标记点/标记寻路/BFS路线） ===== */
+function INK_mapCurrentScene(){
+ if(INK_isInterior(GAME.scene)){const p=INK_parseInterior(GAME.scene);if(p)return p.outer}
+ return GAME.scene;
+}
+function INK_mapTargetScene(){
+ const t=INK_trackTarget();
+ if(!t)return null;
+ if(INK_isInterior(t.scene)){const p=INK_parseInterior(t.scene);return p?p.outer:null}
+ return t.scene;
+}
+function INK_mapSceneAt(x,y,w,h){
+ let best=null,bd=24*24;
+ for(const id in WORLD_POS){
+  const pos=WORLD_POS[id];
+  const dx=pos[0]/100*w-x,dy=pos[1]/100*h-y,dd=dx*dx+dy*dy;
+  if(dd<bd){bd=dd;best=id}
+ }
+ return best;
+}
+function INK_setWaypoint(id){
+ if(GAME.waypoint===id){GAME.waypoint=null;toast('已取消标记','good')}
+ else{GAME.waypoint=id;toast('已标记 '+MAP_DEFS[id].name+'，脚下箭头将指引前路','good')}
+ saveSlot(0,true);RUNTIME.dirtyHud=true;
+}
+function INK_renderMapInfo(){
+ const box=$('#mapInfo');
+ if(!box)return;
+ const id=RUNTIME.mapSelected;
+ if(!id||!MAP_DEFS[id]||!WORLD_POS[id]){box.innerHTML='';return}
+ const m=MAP_DEFS[id],seen=GAME.visited[id],cur=INK_mapCurrentScene()===id;
+ const path=INK_route(INK_mapCurrentScene(),id);
+ const links=m.links.map(l=>l[0]).filter(x=>MAP_DEFS[x]).map(x=>MAP_DEFS[x].name).join('、');
+ const tgt=INK_mapTargetScene()===id;
+ box.innerHTML='<div class="card"><h3>'+m.name+(cur?'（当前所在）':seen?'（已到访）':'（未到访）')+(tgt?' <span class="gold">◆ 任务/标记目标</span>':'')+'</h3>'
+  +'<div class="kv"><b>通往</b><span>'+(links||'—')+'</span><b>路线</b><span>'+(cur?'此处已是当前所在':path&&path.length>1?(path.map(x=>MAP_DEFS[x].name).join(' → ')+'（'+(path.length-1)+' 程）'):'—')+'</span></div></div>';
+ const acts=document.createElement('div');acts.style.cssText='display:flex;gap:7px;flex-wrap:wrap;margin-top:8px';
+ if(GAME.waypoint===id)acts.appendChild(btn('取消标记',()=>{INK_setWaypoint(id);INK_renderMapInfo()},'primary'));
+ else{
+  acts.appendChild(btn('标记此地',()=>{INK_setWaypoint(id);INK_renderMapInfo()},'primary'));
+  if(GAME.waypoint)acts.appendChild(btn('清除标记',()=>{INK_setWaypoint(GAME.waypoint);INK_renderMapInfo()}));
+ }
+ acts.appendChild(btn('关闭舆图',()=>closeModal('mapModal')));
+ box.appendChild(acts);
+}
 function drawWorldMap(){
  const r=mapCanvas.getBoundingClientRect(),w=r.width,h=r.height,g=mctx;
  if(!w||!h)return;
@@ -1404,22 +1829,72 @@ function drawWorldMap(){
  g.beginPath();g.moveTo(0,h*.6);g.lineTo(.06*w,h*.52);g.lineTo(.12*w,h*.62);g.lineTo(.18*w,h*.48);g.lineTo(.24*w,h*.6);g.lineTo(.28*w,h*.56);g.lineTo(.28*w,h);g.lineTo(0,h);g.closePath();g.fill();
  g.strokeStyle='rgba(90,68,40,.4)';g.lineWidth=2;g.strokeRect(6,6,w-12,h-12);
  g.strokeStyle='rgba(90,68,40,.18)';g.strokeRect(11,11,w-22,h-22);
+ const curScene=INK_mapCurrentScene();
+ const tgtScene=INK_mapTargetScene();
+ const selScene=RUNTIME.mapSelected&&WORLD_POS[RUNTIME.mapSelected]?RUNTIME.mapSelected:null;
  for(const [a,m] of Object.entries(MAP_DEFS)){
   for(const p of m.links){if(a>p[0]||!WORLD_POS[p[0]])continue;
    const p1=WORLD_POS[a],p2=WORLD_POS[p[0]];
    g.strokeStyle='rgba(122,94,55,.4)';g.lineWidth=2;
    g.beginPath();g.moveTo(p1[0]/100*w,p1[1]/100*h);g.lineTo(p2[0]/100*w,p2[1]/100*h);g.stroke()}}
+ const route=selScene?INK_route(curScene,selScene):(tgtScene?INK_route(curScene,tgtScene):null);
+ if(route&&route.length>1){
+  g.save();g.strokeStyle='rgba(190,140,60,.75)';g.lineWidth=2.5;g.setLineDash([7,6]);
+  for(let i=0;i<route.length-1;i++){
+   const p1=WORLD_POS[route[i]],p2=WORLD_POS[route[i+1]];
+   if(!p1||!p2)continue;
+   g.beginPath();g.moveTo(p1[0]/100*w,p1[1]/100*h);g.lineTo(p2[0]/100*w,p2[1]/100*h);g.stroke();
+   const mx=(p1[0]+p2[0])/200*w,my=(p1[1]+p2[1])/200*h;
+   g.fillStyle='rgba(190,140,60,.9)';g.beginPath();g.arc(mx,my,2.4,0,TAU);g.fill();
+  }
+  g.setLineDash([]);g.restore();
+ }
  for(const [id,pos] of Object.entries(WORLD_POS)){
-  const seen=GAME.visited[id],cur=GAME.scene===id,x=pos[0]/100*w,y=pos[1]/100*h;
+  const seen=GAME.visited[id],cur=curScene===id,x=pos[0]/100*w,y=pos[1]/100*h;
+  const hover=RUNTIME.mapHover&&RUNTIME.mapHover.id===id;
+  const isSel=selScene===id;
+  const isTgt=tgtScene===id||GAME.waypoint===id;
+  if(isTgt){g.fillStyle='rgba(215,189,112,.28)';g.beginPath();g.arc(x,y,10+Math.sin(now()*.006)*2.5,0,TAU);g.fill();g.strokeStyle='rgba(215,189,112,.75)';g.lineWidth=1.5;g.stroke()}
+  if(isSel){g.strokeStyle='rgba(233,201,106,.9)';g.lineWidth=2;g.beginPath();g.arc(x,y,9,0,TAU);g.stroke()}
   if(cur){g.fillStyle='rgba(215,189,112,.35)';g.beginPath();g.arc(x,y,12+Math.sin(now()*.005)*2,0,TAU);g.fill()}
   g.fillStyle=cur?'#b83c32':seen?'#477e67':'#c9bfa4';
-  g.beginPath();g.arc(x,y,cur?6:5,0,TAU);g.fill();
-  g.strokeStyle=seen?'#2c4a3a':'#8a7a5c';g.lineWidth=1.5;g.stroke();
+  g.beginPath();g.arc(x,y,cur?6:(hover||isSel)?6.5:5,0,TAU);g.fill();
+  g.strokeStyle=hover||isSel?'#e9c96a':seen?'#2c4a3a':'#8a7a5c';g.lineWidth=(hover||isSel)?2:1.5;g.stroke();
   g.font='11px "KaiTi","STKaiti","FangSong",serif';g.textAlign='center';
   g.fillStyle=seen?'#3c4034':'#8a7a5c';
-  g.fillText(MAP_DEFS[id].name,x,y-11)}
+  g.fillText(MAP_DEFS[id].name,x,y-11);
+  if(isTgt){g.fillStyle='#b8860b';g.fillText('◆',x,y-22)}
+ }
+ if(RUNTIME.mapHover&&MAP_DEFS[RUNTIME.mapHover.id]){
+  const id=RUNTIME.mapHover.id,x=RUNTIME.mapHover.x,y=RUNTIME.mapHover.y;
+  const seen=GAME.visited[id],cur=curScene===id;
+  const label=MAP_DEFS[id].name+' · '+(cur?'当前所在':seen?'已到访':'未到访')+'（点击查看）';
+  g.font='12px "KaiTi","STKaiti","FangSong",serif';
+  const tw=g.measureText?g.measureText(label).width:70;
+  const bx=Math.min(x+16,w-tw-22),by=Math.max(8,y-36);
+  g.fillStyle='rgba(10,24,20,.9)';g.fillRect(bx,by,tw+16,22);
+  g.strokeStyle='rgba(190,157,96,.6)';g.lineWidth=1;g.strokeRect(bx,by,tw+16,22);
+  g.fillStyle='#f0e6c4';g.textAlign='left';
+  g.fillText(label,bx+8,by+15);
+ }
  g.textAlign='left';
 }
+try{
+ const mapCv=mapCanvas;
+ mapCv.addEventListener('pointermove',e=>{
+  const rr=mapCv.getBoundingClientRect(),x=e.clientX-rr.left,y=e.clientY-rr.top;
+  const id=INK_mapSceneAt(x,y,rr.width,rr.height);
+  RUNTIME.mapHover=id?{id,x,y}:null;
+  try{mapCv.style.cursor=id?'pointer':'default'}catch(e2){}
+ });
+ mapCv.addEventListener('pointerleave',()=>{RUNTIME.mapHover=null});
+ mapCv.addEventListener('click',e=>{
+  const rr=mapCv.getBoundingClientRect(),x=e.clientX-rr.left,y=e.clientY-rr.top;
+  const id=INK_mapSceneAt(x,y,rr.width,rr.height);
+  RUNTIME.mapSelected=id||null;
+  INK_renderMapInfo();
+ });
+}catch(e){}
 function drawWeather(w,h){
  if(MAP_DEFS[GAME.scene]&&MAP_DEFS[GAME.scene].type==='interior')return;
  if(RUNTIME.weather==='小雨'){
@@ -1437,12 +1912,664 @@ function drawDayOverlay(w,h,m){
  if(m&&m.type==='interior'){
   ctx.fillStyle='rgba(12,18,16,.16)';ctx.fillRect(0,0,w,h);
   if(GAME.status.poison>0){ctx.fillStyle='rgba(72,114,52,.04)';ctx.fillRect(0,0,w,h)}
+  if(GAME.status.injury>0){ctx.fillStyle='rgba(140,28,18,'+(.025+Math.sin(now()*.004)*.012)+')';ctx.fillRect(0,0,w,h)}
+  if((GAME.status.drunk||0)>0){ctx.fillStyle='rgba(150,44,54,'+Math.max(0,Math.min(.14,(GAME.status.drunk||0)*.0014)+Math.sin(now()*.0035)*.008)+')';ctx.fillRect(0,0,w,h)}
+  if((GAME.status.fatigue||0)>80){ctx.fillStyle='rgba(74,84,110,'+(.05+Math.sin(now()*.002)*.02)+')';ctx.fillRect(0,0,w,h)}
   return;
  }
  let d=daylight();
  if(d<.98){ctx.fillStyle='rgba(13,22,42,'+((1-d)*.58)+')';ctx.fillRect(0,0,w,h)}
  if(GAME.status.poison>0){ctx.fillStyle='rgba(72,114,52,'+(.02+Math.sin(now()*.004)*.01)+')';ctx.fillRect(0,0,w,h)}
+ if(GAME.status.injury>0){ctx.fillStyle='rgba(140,28,18,'+(.035+Math.sin(now()*.004)*.015)+')';ctx.fillRect(0,0,w,h)}
+ if((GAME.status.drunk||0)>0){ctx.fillStyle='rgba(150,44,54,'+Math.max(0,Math.min(.14,(GAME.status.drunk||0)*.0014)+Math.sin(now()*.0035)*.008)+')';ctx.fillRect(0,0,w,h)}
+ if((GAME.status.fatigue||0)>80){ctx.fillStyle='rgba(74,84,110,'+(.05+Math.sin(now()*.002)*.02)+')';ctx.fillRect(0,0,w,h)}
 }
+
+/* ===== 仙侠水墨版：任务跟踪（列表选中 · 脚下箭头 · 跨图指传送点 · 小地图） ===== */
+function INK_currentQuestId(){for(const id of ['newbie','city','faction','bandit','hero']){const q=GAME.quests[id];if(q.stage<q.steps.length)return id}return 'hero'}
+function INK_effectiveTrackKey(){
+ if(!GAME||!GAME.started)return null;
+ const t=GAME.tracking;
+ if(t==='none')return 'none';
+ if(t)return t;
+ return 'main:'+INK_currentQuestId();
+}
+function INK_setTrack(key){
+ if(!GAME)return;
+ GAME.tracking=(GAME.tracking===key)?'none':key;
+ renderMenuTab('quests');
+ RUNTIME.dirtyHud=true;
+}
+function INK_route(from,to){
+ if(from===to)return [from];
+ const prev={};prev[from]=null;
+ const queue=[from];
+ while(queue.length){
+  const c=queue.shift();
+  const m=MAP_DEFS[c];
+  if(!m||!m.links)continue;
+  for(const l of m.links){
+   const n=l[0];
+   if(prev[n]!==undefined)continue;
+   prev[n]=c;
+   if(n===to){
+    const path=[to];
+    let cur=to;
+    while(cur!==from){cur=prev[cur];if(cur===undefined)return null;path.unshift(cur)}
+    return path;
+   }
+   queue.push(n);
+  }
+ }
+ return null;
+}
+function INK_routeNext(from,to){
+ const path=INK_route(from,to);
+ return path&&path.length>1?path[1]:null;
+}
+function INK_factionMaps(){
+ const set={};
+ for(const k in FACTIONS){if(k==='none')continue;const m=FACTIONS[k].map;if(m)set[m]=true}
+ return Object.keys(set);
+}
+function INK_nearestFactionMap(){
+ let best=null,bestLen=1e9;
+ for(const map of INK_factionMaps()){
+  const path=INK_route(GAME.scene,map);
+  if(path&&path.length<bestLen){bestLen=path.length;best=map}
+ }
+ return best;
+}
+function INK_factionNameOfMap(map){
+ for(const k in FACTIONS){if(FACTIONS[k].map===map)return FACTIONS[k].name}
+ return MAP_DEFS[map]?MAP_DEFS[map].name:map;
+}
+const INK_FACTION_SPOT={
+ shaolin:{gate:[950,1110],leader:[960,700],teacher:[1320,840]},
+ wudang:{gate:[950,1110],leader:[950,700],teacher:[1460,820]},
+ huashan:{gate:[950,1110],leader:[950,700],teacher:[1500,760]},
+ beggar:{gate:[1480,1020],leader:[810,660],teacher:[1250,940]},
+ desert:{gate:[420,1070],leader:[420,1070],teacher:[340,600]},
+ emei:{gate:[950,1100],leader:[950,720],teacher:[1250,830]},
+ ming:{gate:[310,760],leader:[1050,710],teacher:[1500,750]},
+ peach:{gate:[220,1180],leader:[1140,760],teacher:[1430,870]},
+ camel:{gate:[390,720],leader:[1110,720],teacher:[1510,620]},
+ dali:{gate:[400,760],leader:[1160,650],teacher:[1470,720]}
+};
+function INK_mainTarget(id){
+ const q=GAME.quests[id];
+ if(!q)return null;
+ const st=q.stage;
+ if(id==='newbie'){
+  if(st>=3)return null;
+  if(st===0)return{scene:'village',x:900,y:600,label:'与村长交谈'};
+  if(st===1)return{scene:'village',x:1820,y:1030,label:'击退村外野狗'};
+  return{scene:'village',x:1760,y:550,label:'向镇口守卫证明自己'};
+ }
+ if(id==='city'){
+  if(st>=3)return null;
+  if(st===0)return{scene:'city',x:170,y:790,label:'进入临安城'};
+  if(st===1)return{scene:'city',x:2100,y:470,label:'拜访英雄坛执事'};
+  return{scene:'city',x:470,y:470,label:'提升名声到30（官府悬赏）'};
+ }
+ if(id==='faction'){
+  if(st>=3)return null;
+  let map=GAME.faction!=='none'?FACTIONS[GAME.faction].map:null;
+  if(!map||!MAP_DEFS[map])map=INK_nearestFactionMap();
+  if(!map)return null;
+  const spot=INK_FACTION_SPOT[map]||INK_FACTION_SPOT.shaolin;
+  if(st===0)return{scene:map,x:spot.gate[0],y:spot.gate[1],label:'拜访门派：'+INK_factionNameOfMap(map)};
+  if(st===1)return{scene:map,x:spot.leader[0],y:spot.leader[1],label:'通过入门要求并拜师'};
+  return{scene:map,x:spot.teacher[0],y:spot.teacher[1],label:'向传功者学习一门门派武功'};
+ }
+ if(id==='bandit'){
+  if(st>=3)return null;
+  if(st===0)return{scene:'city',x:470,y:470,label:'从官府得知山寨情报'};
+  if(st===1)return{scene:'bandit',x:1650,y:960,label:'进入黑风寨'};
+  return{scene:'bandit',x:690,y:520,label:'击败黑风寨主'};
+ }
+ if(id==='hero'){
+  if(st>=4)return null;
+  if(st===0)return{scene:'hero',x:560,y:870,label:'持英雄帖通过坛前守卫'};
+  if(st===1||st===2)return{scene:'hero',x:940,y:560,label:'完成英雄坛排位挑战'};
+  return{scene:'hero',x:1860,y:620,label:'挑战英雄坛主'};
+ }
+ return null;
+}
+const INK_GIVER_SCENE={
+ medicine:'village',hairpin:'village',herbs:'village',wood:'village',
+ thief:'city',escort:'city',quiz:'city',gamble:'city',miner:'village',
+ hostage:'bandit',fishing:'dock',waterbandit:'dock',desert:'desert',
+ ginseng:'snow',tomb:'tomb',island:'island',capital:'capital',dali:'dali',
+ emei:'emei',ming:'ming',peach:'peach',camel:'camel',hermit:'forest',heroletters:'hero'
+};
+const INK_GIVER_POS={
+ medicine:[260,1080],hairpin:[620,1120],herbs:[1500,1040],wood:[1010,1120],
+ thief:[560,520],escort:[1530,1020],quiz:[1650,490],gamble:[2170,1050],miner:[1180,390],
+ hostage:[420,980],fishing:[480,880],waterbandit:[980,920],desert:[690,780],
+ ginseng:[530,820],tomb:[390,1050],island:[980,830],capital:[560,650],dali:[590,1180],
+ emei:[360,850],ming:[470,1180],peach:[520,730],camel:[520,1080],hermit:[1520,1060],heroletters:[870,1080]
+};
+const INK_ENEMY_SCENE={thief:'city',water_bandit:'dock',raider:'desert',dali_guard:'dali',ming_disciple:'ming'};
+const INK_ENEMY_POS={
+ city_thief:[1840,1260],
+ dock_water_bandit:[1450,1060],
+ desert_raider:[920,520],
+ dali_dali_guard:[1580,1140],
+ ming_ming_disciple:[1350,1150]
+};
+const INK_CHECK_TARGET={
+ hairpin:['hairpin'],herbs:['herb'],wood:['wood'],miner:['ore'],
+ fishing:['fish'],ginseng:['ginseng'],emei:['herb'],camel:['venom'],
+ tomb:['tomb_page']
+};
+function INK_gatherScene(item){
+ for(const id in MAP_DEFS){
+  const m=MAP_DEFS[id];
+  if(m.type==='interior')continue;
+  if((m.gathers||[]).some(g=>g[0]===item))return id;
+ }
+ return null;
+}
+function INK_gatherPos(item,scene){
+ const m=MAP_DEFS[scene];
+ if(!m)return null;
+ const g=(m.gathers||[]).find(gg=>gg[0]===item);
+ return g?[g[1],g[2]]:null;
+}
+function INK_sideQuestTarget(id){
+ const q=X_SIDEQUESTS[id];
+ if(!q)return null;
+ const st=(GAME.expansion.sideQuests||{})[id];
+ const giver={scene:INK_GIVER_SCENE[id],x:INK_GIVER_POS[id][0],y:INK_GIVER_POS[id][1],label:'寻找 '+q.giver};
+ if(!st)return giver;
+ if(st.status==='completed')return null;
+ if(st.ready||X_ready(q))return{scene:giver.scene,x:giver.x,y:giver.y,label:'向'+q.giver+'交付委托'};
+ if(id==='hostage'&&!GAME.flags.banditBoss)return{scene:'bandit',x:690,y:520,label:'击败黑风寨主'};
+ const p=q.progress;
+ if(p){
+  if(p.type==='kill'){
+   const sc=INK_ENEMY_SCENE[p.target];
+   const pos=sc&&INK_ENEMY_POS[sc+'_'+p.target];
+   if(pos)return{scene:sc,x:pos[0],y:pos[1],label:'击败'+((ENEMIES[p.target]||{}).name||p.target)+'（'+Math.min(X_progressValue(q),p.need||1)+'/'+(p.need||1)+'）'};
+  }else if(p.type==='gather'){
+   const sc=INK_gatherScene(p.target);
+   const pos=sc&&INK_gatherPos(p.target,sc);
+   if(pos)return{scene:sc,x:pos[0],y:pos[1],label:'收集'+((ITEMS[p.target]||{}).name||p.target)+'（'+Math.min(X_progressValue(q),p.need||1)+'/'+(p.need||1)+'）'};
+  }else if(p.type==='visit'){
+   const sc=p.target;
+   if(MAP_DEFS[sc])return{scene:sc,x:MAP_DEFS[sc].spawn.x,y:MAP_DEFS[sc].spawn.y,label:'抵达'+MAP_DEFS[sc].name};
+  }
+  return{scene:giver.scene,x:giver.x,y:giver.y,label:q.desc};
+ }
+ const items=INK_CHECK_TARGET[id];
+ if(items&&items.length){
+  const sc=INK_gatherScene(items[0]);
+  const pos=sc&&INK_gatherPos(items[0],sc);
+  if(pos)return{scene:sc,x:pos[0],y:pos[1],label:'收集'+((ITEMS[items[0]]||{}).name||items[0])};
+ }
+ return{scene:giver.scene,x:giver.x,y:giver.y,label:q.desc};
+}
+function INK_trackTarget(){
+ if(GAME.waypoint&&MAP_DEFS[GAME.waypoint]){
+  const wp=GAME.waypoint;
+  if(INK_mapCurrentScene()===wp)return null;
+  const m=MAP_DEFS[wp];
+  return{scene:wp,x:m.spawn.x,y:m.spawn.y,label:'前往标记地点 '+m.name};
+ }
+ const key=INK_effectiveTrackKey();
+ if(!key||key==='none')return null;
+ if(key.indexOf('main:')===0)return INK_mainTarget(key.slice(5));
+ if(key.indexOf('sq:')===0)return INK_sideQuestTarget(key.slice(3));
+ return null;
+}
+function INK_trackHint(){
+ let html='';
+ const key=INK_effectiveTrackKey();
+ const badge=t=>"<span style='border:1px solid rgba(233,201,106,.5);border-radius:999px;padding:0 6px;font-size:10px;color:#e9c96a;margin-left:6px'>"+t+"</span>";
+ if(GAME.waypoint&&MAP_DEFS[GAME.waypoint]){
+  const wp=GAME.waypoint,m=MAP_DEFS[wp],cur=INK_mapCurrentScene();
+  html='<b>'+m.name+'</b>'+badge('寻 路')+'<br>';
+  if(cur===wp)html+='<span class="ok">已抵达标记地点</span>';
+  else{
+   const nx=INK_routeNext(cur,wp);
+   html+='<span class="gold">→ 前往 '+m.name+(nx&&MAP_DEFS[nx]?'（经 '+MAP_DEFS[nx].name+'）':'')+'</span>';
+  }
+ }else if(key&&key!=='none'){
+  const tgt=INK_trackTarget();
+  if(key.indexOf('main:')===0){
+   const q=GAME.quests[key.slice(5)];
+   if(q){
+    const done=q.stage>=q.steps.length;
+    const s=q.steps[Math.min(q.stage,q.steps.length-1)];
+    html='<b>'+q.name+'</b>'+badge('主 线')+'<br>'+(done?'已完成':s);
+   }
+  }else if(key.indexOf('sq:')===0){
+   const id=key.slice(3),q=X_SIDEQUESTS[id];
+   if(q){
+    const st=(GAME.expansion.sideQuests||{})[id];
+    let state='可接取';
+    if(st)state=st.status==='completed'?'已完成':(X_ready(q)?'可交付':'进行中 '+INK_sqProgressText(id));
+    else if(q.req&&!q.req())state='条件未满足';
+    html='<b>'+q.name+'</b>'+badge('支 线')+'<br>'+state;
+   }
+  }
+  if(html&&tgt){
+   if(tgt.scene===GAME.scene){html+='<br><span class="gold">→ '+tgt.label+'</span>'}
+   else{
+    const nx=INK_routeNext(GAME.scene,tgt.scene);
+    html+='<br><span class="gold">→ 目标：'+(MAP_DEFS[tgt.scene]?MAP_DEFS[tgt.scene].name:tgt.scene)+(nx&&MAP_DEFS[nx]?'（经 '+MAP_DEFS[nx].name+'）':'')+'</span>';
+   }
+  }
+ }
+ if(!html){
+  const q=currentQuest(),s=q.steps[Math.min(q.stage,q.steps.length-1)];
+  html='<b>'+q.name+'</b><br>'+(q.stage>=q.steps.length?'已完成':s);
+ }
+ let activeCount=0,readyCount=0;
+ if(GAME.expansion&&GAME.expansion.sideQuests){
+  for(const [id,st] of Object.entries(GAME.expansion.sideQuests)){
+   if(st.status==='completed')continue;
+   activeCount++;
+   if(st.ready)readyCount++;
+  }
+ }
+ if(activeCount)html+='<br><span class="gold">支线 '+activeCount+' 进行中'+(readyCount?' · '+readyCount+' 可回报':'')+'</span>';
+ html+='<br><span style="color:rgba(215,189,112,.66);letter-spacing:.06em">▸ 点击打开任务跟踪</span>';
+ return html;
+}
+function INK_nearestLiveNpc(x,y){
+ let best=null,bd=70*70;
+ for(const n of RUNTIME.npcs){
+  if(!n.alive)continue;
+  const dd=(n.x-x)*(n.x-x)+(n.y-y)*(n.y-y);
+  if(dd<bd){bd=dd;best=n}
+ }
+ return best;
+}
+function INK_drawTrackArrow(){
+ if(!GAME||!GAME.started||COMBAT)return;
+ const tgt=INK_trackTarget();
+ if(!tgt)return;
+ let tx,ty;
+ if(tgt.scene===GAME.scene){
+  tx=tgt.x;ty=tgt.y;
+  const live=INK_nearestLiveNpc(tx,ty);
+  if(live){tx=live.x;ty=live.y}
+ }else{
+  const nx=INK_routeNext(GAME.scene,tgt.scene);
+  if(!nx)return;
+  const p=RUNTIME.portals.find(pp=>pp.to===nx);
+  if(!p)return;
+  tx=p.x+p.w/2;ty=p.y+p.h/2;
+ }
+ const dx=tx-GAME.x,dy=ty-GAME.y;
+ const d=Math.hypot(dx,dy);
+ if(d<40)return;
+ const ang=Math.atan2(dy,dx);
+ const pulse=1+Math.sin(now()*.005)*.08;
+ const c=Math.cos(ang),s=Math.sin(ang);
+ const rx=20,rv=s<0?31:22;
+ const rim=Math.sqrt(rx*rx*rv*rv/(rx*rx*s*s+rv*rv*c*c))+3;
+ const cl=Math.abs(c);
+ const lenF=.72+.28*cl;
+ const thkF=1.28-.38*cl;
+ const g=ctx;
+ g.save();
+ g.translate(GAME.x+c*rim,GAME.y+s*rim);
+ g.rotate(ang);
+ g.scale(pulse*lenF,pulse*thkF);
+ g.fillStyle='rgba(233,201,106,.8)';
+ g.strokeStyle='rgba(30,20,6,.5)';
+ g.lineWidth=1;
+ g.beginPath();
+ g.moveTo(-5,-2.3);
+ g.lineTo(13,-2.3);
+ g.lineTo(13,-7);
+ g.lineTo(33,0);
+ g.lineTo(13,7);
+ g.lineTo(13,2.3);
+ g.lineTo(-5,2.3);
+ g.closePath();
+ g.fill();g.stroke();
+ g.restore();
+}
+const miniCanvas=$('#miniCanvas');
+let miniCtx=null;
+try{miniCtx=miniCanvas.getContext('2d')}catch(e){}
+function INK_drawMinimap(){
+ const g=miniCtx;
+ if(!g||!miniCanvas.width||!miniCanvas.height)return;
+ const W=miniCanvas.width,H=miniCanvas.height;
+ g.clearRect(0,0,W,H);
+ if(!GAME||!GAME.started)return;
+ const m=MAP_DEFS[GAME.scene];
+ if(!m)return;
+ const s=Math.min(W/m.w,H/m.h);
+ g.save();
+ g.fillStyle=m.type==='interior'?'#4a3a28':'#1c3329';
+ g.fillRect(0,0,W,H);
+ for(const o of RUNTIME.objects){
+  if(o.kind==='building'){g.fillStyle=INK_rgba(INK_buildPalette(o).wall,.55);g.fillRect(o.x*s,o.y*s,Math.max(2,o.w*s),Math.max(2,o.h*s))}
+ }
+ for(const p of RUNTIME.portals){
+  const dest=MAP_DEFS[p.to];
+  if(dest&&dest.type==='interior')continue;
+  const px=(p.x+p.w/2)*s,py=(p.y+p.h/2)*s;
+  g.save();
+  g.translate(px,py);
+  g.rotate(Math.PI/4);
+  const r=3.6;
+  g.fillStyle='#5fd0ff';
+  g.fillRect(-r,-r,r*2,r*2);
+  g.strokeStyle='rgba(8,44,64,.95)';
+  g.lineWidth=1;
+  g.strokeRect(-r,-r,r*2,r*2);
+  g.restore();
+  g.fillStyle='#eaf9ff';
+  g.fillRect(px-1,py-1,2,2);
+ }
+ g.fillStyle='rgba(150,205,160,.75)';
+ for(const gg of RUNTIME.gathers){g.fillRect(gg.x*s-1.5,gg.y*s-1.5,3,3)}
+ for(const n of RUNTIME.npcs){
+  if(!n.alive)continue;
+  const mk=INK_npcMarker(n);
+  if(mk){g.fillStyle=mk.color;g.beginPath();g.arc(n.x*s,n.y*s,2.3,0,TAU);g.fill()}
+ }
+ const tgt=INK_trackTarget();
+ if(tgt){
+  let tx,ty;
+  if(tgt.scene===GAME.scene){
+   tx=tgt.x;ty=tgt.y;
+   const live=INK_nearestLiveNpc(tx,ty);
+   if(live){tx=live.x;ty=live.y}
+  }else{
+   const nx=INK_routeNext(GAME.scene,tgt.scene);
+   const p=nx&&RUNTIME.portals.find(pp=>pp.to===nx);
+   if(p){tx=p.x+p.w/2;ty=p.y+p.h/2}
+  }
+  if(tx!==undefined){
+   g.fillStyle='#e0533f';
+   g.beginPath();g.arc(tx*s,ty*s,3.4+Math.sin(now()*.005)*1.2,0,TAU);g.fill();
+   g.strokeStyle='rgba(224,83,63,.5)';g.lineWidth=1;
+   g.beginPath();g.arc(tx*s,ty*s,6,0,TAU);g.stroke();
+  }
+ }
+ g.fillStyle='#fff6d8';
+ g.beginPath();g.arc(GAME.x*s,GAME.y*s,2.8,0,TAU);g.fill();
+ g.strokeStyle='rgba(16,33,29,.85)';g.lineWidth=1;g.stroke();
+ g.restore();
+ g.strokeStyle='rgba(190,157,96,.45)';g.lineWidth=1;
+ g.strokeRect(.5,.5,W-.5,H-.5);
+}
+try{$('#miniBox').onclick=()=>{if(!GAME||!GAME.started)return;openModal('mapModal');drawWorldMap()}}catch(e){}
+try{$('#questHint').onclick=()=>{if(!GAME||!GAME.started)return;openModal('gameMenu');renderMenuTab('quests')}}catch(e){}
+
+/* ===== 仙侠水墨版：打坐系统（战败内伤→气血上限受损→蒲团/菜单/快捷键打坐疗伤） ===== */
+const INK_DAZUO_WILD={forest:1,bandit:1,desert:1,snow:1,tomb:1,dock:1,island:1,camel:1,ming:1};
+function INK_effMaxHp(){return Math.max(1,Math.floor(GAME.maxHp-((GAME.status&&GAME.status.injury)||0)))}
+function INK_injuryCap(){return Math.floor(GAME.maxHp*.5)}
+function INK_addInjury(n){
+ n=Math.max(0,Math.floor(n||0));
+ if(!n)return;
+ GAME.status.injury=Math.min(INK_injuryCap(),(GAME.status.injury||0)+n);
+ GAME.hp=Math.min(INK_effMaxHp(),GAME.hp);
+ RUNTIME.dirtyHud=true;
+}
+function INK_isNight(){const m=GAME.time.minute;return m<300||m>=1140}
+function INK_dazuoMul(){
+ const sc=GAME.scene;
+ let mul=1;
+ if(INK_isInterior(sc))mul=1.3;
+ else if(INK_DAZUO_WILD[sc])mul=.7;
+ else if(sc==='city'||sc==='village')mul=1;
+ else{
+  let faction=false;
+  for(const k in FACTIONS){if(k!=='none'&&FACTIONS[k].map===sc){faction=true;break}}
+  mul=faction?1.2:1;
+ }
+ if(INK_isNight())mul*=1.2;
+ return Math.round(mul*100)/100;
+}
+function INK_dazuoBlock(){
+ if(!GAME||!GAME.started)return '尚未开始游戏';
+ if(COMBAT)return '战斗之中无法打坐';
+ if(GAME.status.poison>0)return '身中剧毒，气息紊乱，无法入定';
+ if(GAME.status.drunk>0)return '酒意未散，不宜运功';
+ if(GAME.status.hunger>65)return '饥肠辘辘，难以凝神';
+ if(GAME.wanted>0)return '官府通缉在身，心神不宁';
+ return null;
+}
+function INK_hoursToDawn(){
+ let a=(360-GAME.time.minute+1440)%1440;
+ if(a===0)a=1440;
+ return a/360;
+}
+function INK_fmtShichen(h){return h<1?Math.round(h*8)+' 刻':(Number.isInteger(h)?h:h.toFixed(1))+' 时辰'}
+function INK_meditate(hours){
+ if(!GAME||!GAME.started)return false;
+ const block=INK_dazuoBlock();
+ if(block){toast(block,'warn');return false}
+ const adv=Math.max(60,Math.round((hours||0)*360));
+ const shichen=adv/360;
+ const injBefore=GAME.status.injury||0;
+ if(injBefore>0){
+  const heal=Math.max(1,Math.ceil((1.5+GAME.root*.2)*shichen*INK_dazuoMul()));
+  GAME.status.injury=Math.max(0,injBefore-heal);
+ }
+ const eff=INK_effMaxHp();
+ GAME.hp=Math.min(eff,GAME.hp+Math.round(eff*.22*shichen));
+ GAME.mp=Math.min(GAME.maxMp,GAME.mp+Math.round(GAME.maxMp*.28*shichen));
+ GAME.sta=GAME.maxSta;
+ GAME.status.hunger=Math.min(100,(GAME.status.hunger||0)+Math.round(8*shichen));
+ GAME.time.minute+=adv;
+ while(GAME.time.minute>=1440){GAME.time.minute-=1440;GAME.time.day++}
+ if((GAME.status.fatigue||0)>0)GAME.status.fatigue=Math.max(0,GAME.status.fatigue-Math.round(30*shichen));
+ const healed=injBefore-GAME.status.injury;
+ RUNTIME.dirtyHud=true;
+ saveSlot(0,true);
+ if(healed>0)toast(`打坐 ${INK_fmtShichen(shichen)}：内伤减轻 ${healed} 点，气血内力回复`,'good');
+ else if(injBefore>0)toast('打坐完毕：内伤未愈，气血内力回复','good');
+ else toast('打坐完毕：气血内力回复','good');
+ INK_statusWarn();
+ if(UI.modal==='meditateModal')INK_renderMeditate();
+ if(INK_DAZUO_WILD[GAME.scene]&&Math.random()<.18*shichen){
+  closeModal('meditateModal');
+  toast('入定之际被人打断，遭遇敌袭！','warn');
+  startCombat(pick(['thief','bandit','wolf']));
+ }
+ return true;
+}
+function INK_renderMeditate(){
+ const body=$('#meditateBody');
+ if(!body)return;
+ const inj=GAME.status.injury||0,eff=INK_effMaxHp();
+ const mul=INK_dazuoMul(),sc=GAME.scene;
+ let spot='此地尚可入定';
+ if(INK_isInterior(sc))spot='静室安宁，事半功倍';
+ else if(INK_DAZUO_WILD[sc])spot='荒郊野外，凶险难安，易被打断';
+ else if(sc==='city'||sc==='village')spot='市井之中，尚可入定';
+ else spot='山门道场，灵气充盈';
+ const block=INK_dazuoBlock();
+ body.innerHTML='<div class="card"><h3>内伤调养</h3>'
+  +(inj>0?`<p>当前内伤 <b class="bad">${inj}</b> 点，气血上限受损，最多仅可回复至 ${eff}。打坐运功可缓缓疗愈内伤。</p>`:'<p>当前并无内伤，气息平和。</p>')
+  +`<div class="kv"><b>气血</b><span>${Math.ceil(GAME.hp)} / ${eff}</span><b>内力</b><span>${Math.ceil(GAME.mp)} / ${GAME.maxMp}</span><b>时辰</b><span>第${GAME.time.day}日 · ${timeName()} · ${RUNTIME.weather}</span></div></div>`
+  +`<div class="card" style="margin-top:10px"><h3>打坐之地</h3><p>${MAP_DEFS[sc]?MAP_DEFS[sc].name:sc}：${spot}（效率 ×${mul}${INK_isNight()?'，夜深人静气机顺畅':''}）。每打坐一时辰：疗愈内伤约 ${Math.max(1,Math.ceil((1.5+GAME.root*.2)*mul))} 点，回复约两成气血、三成内力，体力尽复，兼可消解疲惫。</p></div>`;
+ const acts=document.createElement('div');acts.style.cssText='display:flex;gap:7px;flex-wrap:wrap;margin-top:12px';
+ if(block){
+  const b=btn('无法入定：'+block,()=>{});b.disabled=true;acts.appendChild(b);
+ }else{
+  acts.appendChild(btn('打坐一时辰',()=>INK_meditate(1),'primary'));
+  acts.appendChild(btn('打坐两时辰',()=>INK_meditate(2)));
+  acts.appendChild(btn('静修至天明',()=>INK_meditate(INK_hoursToDawn())));
+ }
+ body.appendChild(acts);
+}
+function INK_openMeditate(){
+ if(!GAME||!GAME.started||COMBAT)return;
+ INK_renderMeditate();
+ openModal('meditateModal');
+}
+try{document.addEventListener('keydown',e=>{
+ const k=(e.key||'').toLowerCase();
+ if(k!=='k'||e.repeat)return;
+ if(!GAME||!GAME.started||COMBAT)return;
+ if(UI.modal){if(UI.modal==='meditateModal')closeModal('meditateModal');return}
+ INK_openMeditate();
+})}catch(e){}
+
+/* 战败：落下内伤（气血上限受损），休息不能治，打坐/郎中可治 */
+function defeat(){combatLog('你眼前一黑，败下阵来。');setTimeout(()=>{closeModal('combatModal');COMBAT=null;GAME.money=Math.floor(GAME.money*.9);INK_addInjury(Math.floor(GAME.maxHp*(.08+Math.random()*.07)));GAME.hp=Math.ceil(INK_effMaxHp()*.55);GAME.mp=Math.ceil(GAME.maxMp*.5);GAME.sta=Math.ceil(GAME.maxSta*.6);GAME.scene='village';GAME.x=MAP_DEFS.village.spawn.x;GAME.y=MAP_DEFS.village.spawn.y;buildScene();toast('被路人救回青石村；身受内伤，气血上限受损（寻地打坐可疗）','warn');saveSlot(0,true)},900)}
+/* 休息：只回气血内力体力，不治内伤；睡一觉可醒酒、消疲 */
+function restAt(n){
+ let cost=n.kind==='rest'?0:28;
+ if(GAME.money<cost){toast('银两不足','bad');return}
+ if(cost)addMoney(-cost);
+ const wasDrunk=(GAME.status.drunk||0)>0;
+ GAME.hp=INK_effMaxHp();GAME.mp=GAME.maxMp;GAME.sta=GAME.maxSta;
+ GAME.status.hunger=Math.max(0,GAME.status.hunger-45);
+ GAME.status.fatigue=0;GAME.status.drunk=0;
+ GAME.time.minute=(Math.floor(GAME.time.minute/360)+1)*360;
+ if(GAME.time.minute>=1440){GAME.time.minute-=1440;GAME.time.day++}
+ saveSlot(0,true);
+ let msg=GAME.status.injury>0?'休息完毕，但内伤未愈（可打坐或请郎中疗伤）':'休息完毕，状态已恢复';
+ if(wasDrunk)msg+='，酒意尽消';
+ toast(msg,'good');
+ INK_statusWarn();
+ closeDialog()
+}
+/* 郎中：高价可根治内伤 */
+function healAt(){let eff=INK_effMaxHp(),missing=eff-GAME.hp,cost=Math.max(12,Math.ceil(missing*.65)+GAME.status.poison*8+(GAME.status.injury||0)*3);if(GAME.money<cost){toast(`治疗需要 ${cost} 文`,'bad');return}addMoney(-cost);GAME.status.poison=0;GAME.status.injury=0;GAME.hp=INK_effMaxHp();toast('伤势与毒伤已治疗','good');closeDialog()}
+/* 药品/食物：内伤在身时只能回复到受损后的上限；食物可充饥，米酒贪杯易醉 */
+function useItem(id,inCombat=false){
+ const it=ITEMS[id];
+ if(!it||!hasItem(id))return false;
+ if(['medicine','food','throw'].includes(it.type)===false&&it.type!=='book')return false;
+ if(it.learn){
+  if(GAME.skills[it.learn]){toast('你已经掌握其中要义','warn');return false}
+  GAME.skills[it.learn]=1;
+  if(!GAME.activeSkills.includes(it.learn))GAME.activeSkills.push(it.learn);
+  removeItem(id,1);
+  toast(`领悟武功：${SKILLS[it.learn].name}`,'good');
+  return true
+ }
+ if(it.type==='throw'&&inCombat)return false;
+ const st=(it.type==='food'&&it.satiety)||it.drunk;
+ if(st)INK_statusWarn();
+ removeItem(id,1);
+ if(it.hp)GAME.hp=Math.min(INK_effMaxHp(),GAME.hp+it.hp);
+ if(it.mp)GAME.mp=Math.min(GAME.maxMp,GAME.mp+it.mp);
+ if(it.sta)GAME.sta=Math.min(GAME.maxSta,GAME.sta+it.sta);
+ if(it.antidote)GAME.status.poison=0;
+ if(it.type==='food'&&it.satiety)GAME.status.hunger=Math.max(0,(GAME.status.hunger||0)-it.satiety);
+ if(it.drunk)GAME.status.drunk=Math.min(100,(GAME.status.drunk||0)+it.drunk);
+ if(it.drunk)toast('酒意上涌，脚步微晃','warn');
+ toast(it.drunk?`使用 ${it.name}，酒意上涌`:`使用 ${it.name}`,'good');
+ if(st)INK_statusWarn();
+ RUNTIME.dirtyHud=true;
+ return true
+}
+/* 战斗回气技能：同样受内伤上限约束 */
+function useCombatSkill(id){const s=SKILLS[id],lv=GAME.skills[id]||1;if(GAME.mp<s.mp){combatLog('内力不足，招式未能使出。');return}GAME.mp-=s.mp;if(s.evadeBuff){COMBAT.player.evade=s.evadeBuff;combatLog(`你施展「${s.name}」，身形变得难以捉摸。`);combatFx('wind',true);return}if(s.heal){let heal=Math.floor(GAME.maxHp*(.08+s.power*.08)+GAME.insight*1.2+lv*4);GAME.hp=Math.min(INK_effMaxHp(),GAME.hp+heal);if(s.antidote)GAME.status.poison=0;if(s.guard)COMBAT.player.guard=s.guard;combatLog(`你运转「${s.name}」，恢复 ${heal} 点气血。`);combatFx('heal',true);return}let acc=clamp((s.acc||.9)+(derive().agi-COMBAT.enemy.agi)*.009,.52,.99);if(Math.random()>acc){combatLog(`「${s.name}」被对手避过。`);combatFx('miss',false);return}let base=derive().atk*(s.power+.06*lv),dmg=Math.max(2,Math.floor(base*(.9+Math.random()*.22)-COMBAT.enemy.def*.48));let crit=Math.random()<.04+derive().luck*.003+(s.crit||0);if(crit)dmg=Math.floor(dmg*1.65);if(COMBAT.enemy.guard)dmg=Math.floor(dmg*(1-COMBAT.enemy.guard));COMBAT.enemy.hp=Math.max(0,COMBAT.enemy.hp-dmg);if(s.poison&&Math.random()<s.poison)COMBAT.enemy.status.poison=3+Math.floor(lv/2);if(s.stun&&Math.random()<s.stun)COMBAT.enemy.status.stun=1;combatLog(`你施展「${s.name}」，造成 ${dmg}${crit?' 会心':''}伤害。`);combatFx(crit?'skillcrit':'skill',false)}
+/* 升级：上限成长，但内伤保留（不白给） */
+function levelUpCheck(){while(GAME.exp>=GAME.nextExp){GAME.exp-=GAME.nextExp;GAME.level++;GAME.nextExp=Math.floor(GAME.nextExp*1.34+25);GAME.maxHp+=11+Math.floor(GAME.root*.35);GAME.maxMp+=6+Math.floor(GAME.insight*.22);GAME.atk+=2;GAME.def+=1;GAME.agi+=GAME.level%3===0?1:0;GAME.hp=INK_effMaxHp();GAME.mp=GAME.maxMp;toast(`境界提升：当前 ${GAME.level} 级`,'good');burstPlayer('#d9c87a',32)}}
+/* 战斗HUD：按受损上限显示，附醉态/疲惫提示 */
+function renderCombatHud(){if(!COMBAT)return;const eff=INK_effMaxHp(),drk=Math.floor(GAME.status.drunk||0),fat=Math.floor(GAME.status.fatigue||0);let stxt='';if(drk>0)stxt+=' · 醉 '+drk;if(fat>50)stxt+=' · 疲 '+fat;$('#combatPlayerHp').style.width=(GAME.hp/eff*100)+'%';$('#combatEnemyHp').style.width=(COMBAT.enemy.hp/COMBAT.enemy.maxHp*100)+'%';$('#combatPlayerText').textContent=`气血 ${Math.ceil(GAME.hp)}/${eff}${GAME.status.injury>0?` · 内伤 ${GAME.status.injury}`:''}${stxt} · 内力 ${Math.ceil(GAME.mp)}/${GAME.maxMp}`;$('#combatEnemyText').textContent=`气血 ${Math.ceil(COMBAT.enemy.hp)}/${COMBAT.enemy.maxHp} · 第 ${COMBAT.round} 回合`;RUNTIME.dirtyHud=true}
+/* 状态页：显示内伤与受损上限，疲劳/醉酒仿内伤tag展示，可一键前往打坐 */
+function renderStatus(body){const d=derive(),pct=Math.floor(GAME.exp/GAME.nextExp*100),inj=GAME.status.injury||0,eff=INK_effMaxHp(),fat=Math.floor(GAME.status.fatigue||0),drk=Math.floor(GAME.status.drunk||0);body.innerHTML=`<div class="grid2"><div class="card"><h3>${GAME.name} · ${titleByState()}</h3><div class="kv"><b>等级</b><span>${GAME.level}（经验 ${GAME.exp}/${GAME.nextExp}，${pct}%）</span><b>门派</b><span>${FACTIONS[GAME.faction].name}</span><b>地点</b><span>${MAP_DEFS[GAME.scene].name}</span><b>银两</b><span>${formatMoney(GAME.money)}</span><b>名声 / 善恶</b><span>${GAME.fame} / ${GAME.morality}</span><b>通缉</b><span>${GAME.wanted}</span></div></div><div class="card"><h3>战斗属性</h3><div class="kv"><b>气血</b><span>${Math.ceil(GAME.hp)} / ${eff}${inj>0?` <span class="bad">内伤 ${inj}</span>`:''}</span><b>内力</b><span>${Math.ceil(GAME.mp)} / ${GAME.maxMp}</span><b>攻击</b><span>${d.atk}</span><b>防御</b><span>${d.def}</span><b>身法</b><span>${d.agi}${fat>80||drk>40?` <span class="bad">（疲惫/酒意折损）</span>`:''}</span><b>悟性 / 根骨</b><span>${GAME.insight} / ${GAME.root}</span><b>福缘</b><span>${d.luck}</span></div></div></div><div class="card" style="margin-top:10px"><h3>状态与旅程</h3><span class="tag">饥饿 ${Math.floor(GAME.status.hunger)}</span><span class="tag">中毒 ${GAME.status.poison}</span>${inj>0?`<span class="tag" style="border-color:#a0453b;color:#a0453b">内伤 ${inj}</span>`:''}${fat>0?`<span class="tag" style="border-color:#5a6b7a;color:#5a6b7a">疲劳 ${fat}</span>`:''}${drk>0?`<span class="tag" style="border-color:#8a3a5a;color:#8a3a5a">醉酒 ${drk}</span>`:''}<span class="tag">贡献 ${GAME.contribution}</span><span class="tag">到访 ${Object.keys(GAME.visited).length}/${Object.keys(WORLD_POS).length}</span><span class="tag">英雄坛胜场 ${GAME.flags.heroWins}</span>${GAME.flags.ending?`<p class="gold">已达成结局：${GAME.flags.ending}</p>`:''}</div>`;if(inj>0){body.appendChild(btn('寻地打坐疗伤',()=>{closeModal('gameMenu');INK_openMeditate()},'primary'))}}
+/* 老参支线奖励：气血上限成长，但内伤封顶不变 */
+X_SIDEQUESTS.ginseng.reward=()=>{removeItem('ginseng',2);addItem('great_heal',2);GAME.maxHp+=12;GAME.hp=Math.min(INK_effMaxHp(),GAME.hp+12)};
+
+/* ===== 仙侠水墨版：状态玩法（饥饿闭环 · 米酒致醉 · 疲惫积累 · 状态联动） ===== */
+/* 食物与酒接线：包子/干粮充饥、米酒致醉（改动仅补丁内，原版 ITEMS 不动） */
+ITEMS.bun.satiety=20;
+ITEMS.ration.satiety=35;
+ITEMS.wine.satiety=5;
+ITEMS.wine.drunk=15;
+ITEMS.bun.desc='恢复少量气血与体力，可充饥。';
+ITEMS.ration.desc='远行常备，最能果腹。';
+ITEMS.wine.desc='入口温热，少饮提神，贪杯易醉。';
+
+/* 状态速率常量：醒酒按实际游玩时间递减（约一杯米酒半分钟酒意渐消）；
+   疾行积累疲惫，慢行/驻足缓释；客栈睡一觉与打坐静养可彻底消疲 */
+const INK_DRUNK_DECAY=.3;
+const INK_FAT_SPRINT=1.2;
+const INK_FAT_WALK_REGEN=.25;
+const INK_FAT_IDLE_REGEN=.8;
+
+/* 疲惫过高（>50）：移速×0.9、体力回复×0.5（update 副本内使用） */
+function INK_moveSpeedMul(){return (GAME.status.fatigue||0)>50?.9:1}
+function INK_staRegenMul(){return (GAME.status.fatigue||0)>50?.5:1}
+
+/* 原版 update 整体副本（与蓝本逐字一致，仅速度/体力回复处乘状态倍率） */
+function update(dt){if(!GAME||!GAME.started||UI.modal||UI.dialog||COMBAT)return;GAME.playTime+=dt;RUNTIME.autosaveClock+=dt;RUNTIME.weatherClock+=dt;let dx=0,dy=0;if(INPUT.keys.has('arrowleft')||INPUT.keys.has('a'))dx-=1;if(INPUT.keys.has('arrowright')||INPUT.keys.has('d'))dx+=1;if(INPUT.keys.has('arrowup')||INPUT.keys.has('w'))dy-=1;if(INPUT.keys.has('arrowdown')||INPUT.keys.has('s'))dy+=1;dx+=INPUT.joy.x;dy+=INPUT.joy.y;let len=Math.hypot(dx,dy);if(len>.01){dx/=len;dy/=len;GAME.facing={x:dx,y:dy};let sprint=(INPUT.keys.has('shift')||INPUT.dash)&&GAME.sta>1,speed=(sprint?260:165)*INK_moveSpeedMul();if(sprint){GAME.sta=Math.max(0,GAME.sta-dt*4.8)}else GAME.sta=Math.min(GAME.maxSta,GAME.sta+dt*2.2*INK_staRegenMul());let nx=GAME.x+dx*speed*dt,ny=GAME.y+dy*speed*dt;if(canMove(nx,GAME.y))GAME.x=nx;if(canMove(GAME.x,ny))GAME.y=ny;GAME.steps+=speed*dt/55;if(chance(dt*3.5))RUNTIME.particles.push({x:GAME.x-dx*12,y:GAME.y-dy*8,vx:-dx*8+(Math.random()-.5)*15,vy:-dy*8+(Math.random()-.5)*15,life:.45,max:.45,size:3+Math.random()*4,color:'rgba(220,205,164,.35)',type:'dust'});if(GAME.steps>120){GAME.steps=0;GAME.time.minute+=3;if(GAME.time.minute>=1440){GAME.time.minute-=1440;GAME.time.day++}GAME.status.hunger=Math.min(100,GAME.status.hunger+.45);if(GAME.status.hunger>65)GAME.sta=Math.max(0,GAME.sta-1);RUNTIME.dirtyHud=true}}else GAME.sta=Math.min(GAME.maxSta,GAME.sta+dt*3.2*INK_staRegenMul());for(const n of RUNTIME.npcs){if(!n.alive||!n.wander)continue;n.phase+=dt*(.25+seeded(n.id.length)*.2);let tx=n.baseX+Math.sin(n.phase)*28,ty=n.baseY+Math.cos(n.phase*.83)*22;n.x=lerp(n.x,tx,dt*.45);n.y=lerp(n.y,ty,dt*.45)}checkPortals();findNearest();updateParticles(dt);updateQuestLogic();RUNTIME.camera.x=lerp(RUNTIME.camera.x,GAME.x,1-Math.pow(.001,dt));RUNTIME.camera.y=lerp(RUNTIME.camera.y,GAME.y,1-Math.pow(.001,dt));if(RUNTIME.weatherClock>35){RUNTIME.weatherClock=0;if(chance(.28))RUNTIME.weather=pick(['晴','晴','阴','小雨','薄雾'])}if(RUNTIME.autosaveClock>45&&GAME.settings.autoSave){RUNTIME.autosaveClock=0;saveSlot(0,true)}if(RUNTIME.dirtyHud)refreshHud()}
+
+/* 身法修正：疲惫不堪（>80）与醉酒（>40）折损身法——
+   命中/先手/闪避/逃跑全部经 derive()，一处生效，不必改命中公式；敌人不走 derive */
+const INK_oldDerive=derive;
+derive=function(){
+ const d=INK_oldDerive();
+ const st=(GAME&&GAME.status)||{};
+ if((st.fatigue||0)>80)d.agi=Math.max(1,d.agi-2);
+ if((st.drunk||0)>40)d.agi=Math.max(1,d.agi-3);
+ return d;
+};
+
+/* 战斗疲惫：每回合结束积累 1~2 点 */
+const INK_oldNextPlayerTurn=nextPlayerTurn;
+nextPlayerTurn=function(){
+ if(COMBAT){
+  GAME.status.fatigue=Math.min(100,(GAME.status.fatigue||0)+1+Math.floor(Math.random()*2));
+  INK_statusWarn();
+ }
+ INK_oldNextPlayerTurn();
+};
+
+/* 阈值提示（跨阈值一次性 toast；记录在 RUNTIME.statusPrev，向下回落自动重记） */
+const INK_STATUS_THRESHOLDS={
+ hunger:[[65,'饥肠辘辘，且寻些吃食'],[90,'饿得发昏，四肢无力']],
+ fatigue:[[50,'渐感疲惫，脚步沉重'],[80,'疲惫不堪，身法大减']],
+ drunk:[[40,'已有几分醉意，脚步轻浮'],[70,'酩酊大醉，踉跄难行']]
+};
+function INK_statusWarn(){
+ if(!GAME||!GAME.started)return;
+ const st=GAME.status||{};
+ if(!RUNTIME.statusPrev){RUNTIME.statusPrev={hunger:st.hunger||0,fatigue:st.fatigue||0,drunk:st.drunk||0};return}
+ for(const key in INK_STATUS_THRESHOLDS){
+  const cur=st[key]||0,prev=RUNTIME.statusPrev[key]||0;
+  for(const th of INK_STATUS_THRESHOLDS[key])if(cur>=th[0]&&prev<th[0])toast(th[1],'warn');
+  RUNTIME.statusPrev[key]=cur;
+ }
+}
+/* 状态逐帧推进（挂 loop，早退条件与原版 update 一致）：
+   醒酒随时间流逝；疾行积疲、慢行缓释、驻足小憩；跨阈值提示；HUD 整数值变化刷脏 */
+function INK_statusTick(dt){
+ if(!GAME||!GAME.started||UI.modal||UI.dialog||COMBAT)return;
+ const st=GAME.status;
+ if(st.drunk===undefined)st.drunk=0;
+ if(st.fatigue===undefined)st.fatigue=0;
+ if(st.hunger===undefined)st.hunger=0;
+ if(!RUNTIME.statusPrev)RUNTIME.statusPrev={hunger:st.hunger,fatigue:st.fatigue,drunk:st.drunk};
+ if(st.drunk>0)st.drunk=Math.max(0,st.drunk-dt*INK_DRUNK_DECAY);
+ let mvx=0,mvy=0;
+ if(INPUT.keys.has('arrowleft')||INPUT.keys.has('a'))mvx-=1;
+ if(INPUT.keys.has('arrowright')||INPUT.keys.has('d'))mvx+=1;
+ if(INPUT.keys.has('arrowup')||INPUT.keys.has('w'))mvy-=1;
+ if(INPUT.keys.has('arrowdown')||INPUT.keys.has('s'))mvy+=1;
+ mvx+=INPUT.joy.x;mvy+=INPUT.joy.y;
+ const moving=Math.hypot(mvx,mvy)>.01;
+ if(moving&&(INPUT.keys.has('shift')||INPUT.dash)&&GAME.sta>1)st.fatigue=Math.min(100,st.fatigue+dt*INK_FAT_SPRINT);
+ else if(moving)st.fatigue=Math.max(0,st.fatigue-dt*INK_FAT_WALK_REGEN);
+ else st.fatigue=Math.max(0,st.fatigue-dt*INK_FAT_IDLE_REGEN);
+ INK_statusWarn();
+ const f=Math.floor(st.fatigue),d=Math.floor(st.drunk);
+ if(RUNTIME._lastFat!==f||RUNTIME._lastDrunk!==d){RUNTIME._lastFat=f;RUNTIME._lastDrunk=d;RUNTIME.dirtyHud=true}
+}
+
+/* 新开一局重置状态提示记录（loadState 兜底已在其包装器内处理） */
+const INK_oldStartNewStatus=startNew;
+startNew=function(){RUNTIME.statusPrev=null;RUNTIME._lastFat=undefined;RUNTIME._lastDrunk=undefined;INK_oldStartNewStatus()};
+try{$('#startBtn').onclick=startNew}catch(e){}
 
 })();
 </script>
